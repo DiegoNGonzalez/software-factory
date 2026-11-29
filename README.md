@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio y servicios de Diego González (@diegonzalezdev)
 
-## Getting Started
+Web profesional construida con Next.js (App Router), TypeScript y Tailwind CSS para presentar servicios de desarrollo full-stack, casos de estudio dedicados y formulario guiado de consulta.
 
-First, run the development server:
+## Inicio rápido en local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Dónde editar tu contenido
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Toda la información comercial y editorial está centralizada en [src/data/site.ts](src/data/site.ts):
 
-## Learn More
+- `siteConfig`: nombre visible, handle, correo, enlaces a GitHub, LinkedIn y URL real de agenda (Cal.com o Calendly), además del texto principal del hero.
+- `caseStudies`: proyectos destacados en portada y sus páginas completas en `/proyectos/[slug]`.
+- `serviceModalities`: pestañas interactivas de modalidades (`MVP en semanas`, `Producto a medida`, `Acompañamiento mensual`).
+- `approachPillars` e `inquiryConfig`: pilares de trabajo y opciones del formulario guiado.
 
-To learn more about Next.js, take a look at the following resources:
+Las imágenes editoriales están guardadas en `public/images/`. Puedes reemplazarlas manteniendo relación `16:9` y los mismos nombres de archivo, o actualizando sus rutas en `src/data/site.ts`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Envío real del formulario (`/api/contact`)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Copia `.env.example` a `.env.local`:
 
-## Deploy on Vercel
+```bash
+cp .env.example .env.local
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Variables disponibles:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `NEXT_PUBLIC_SITE_URL`: dominio final del sitio (por ejemplo `https://diegonzalezdev.com`).
+- `RESEND_API_KEY`: clave de API de [Resend](https://resend.com). Si está vacía, el endpoint funciona en **modo demo local** (valida los campos, aplica honeypot y límite por IP, y registra la consulta en la consola del servidor).
+- `CONTACT_TO_EMAIL`: correo donde quieres recibir las consultas.
+- `CONTACT_FROM_EMAIL`: remitente verificado en tu cuenta de Resend.
+
+## Verificación de producción
+
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+npm run start
+```
