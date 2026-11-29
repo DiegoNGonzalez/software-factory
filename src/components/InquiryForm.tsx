@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { inquiryConfig } from "@/data/site";
 
 type SubmitState =
@@ -17,27 +17,6 @@ export function InquiryForm() {
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState("");
   const [submitState, setSubmitState] = useState<SubmitState>({ status: "idle" });
-
-  useEffect(() => {
-    const onSelectType = (event: Event) => {
-      const detail = (event as CustomEvent<string>).detail;
-      if (detail && inquiryConfig.projectTypes.includes(detail)) {
-        setProjectType(detail);
-      }
-    };
-    const onPrefillEmail = (event: Event) => {
-      const detail = (event as CustomEvent<string>).detail;
-      if (detail) {
-        setEmail(detail);
-      }
-    };
-    window.addEventListener("select-project-type", onSelectType);
-    window.addEventListener("prefill-contact-email", onPrefillEmail);
-    return () => {
-      window.removeEventListener("select-project-type", onSelectType);
-      window.removeEventListener("prefill-contact-email", onPrefillEmail);
-    };
-  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -128,20 +107,20 @@ export function InquiryForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="graphite-card p-6 md:p-8"
+      className="unicorn-card p-6 md:p-[30px]"
     >
-      <div className="space-y-7">
+      <div className="space-y-6">
         <div>
           <span
             id="label-project-type"
-            className="block mercury-body-sm text-ash-text"
+            className="block unicorn-caption text-fog"
           >
             Tipo de proyecto
           </span>
           <div
             role="radiogroup"
             aria-labelledby="label-project-type"
-            className="mt-3 grid grid-cols-1 gap-1.5 rounded-[24px] bg-obsidian-button p-1.5 sm:grid-cols-2"
+            className="mt-2.5 grid grid-cols-1 gap-1 rounded-[3px] border border-iron bg-charcoal p-1 sm:grid-cols-2"
           >
             {inquiryConfig.projectTypes.map((option) => {
               const checked = projectType === option;
@@ -152,10 +131,10 @@ export function InquiryForm() {
                   role="radio"
                   aria-checked={checked}
                   onClick={() => setProjectType(option)}
-                  className={`rounded-[20px] px-4 py-2.5 text-center mercury-body-sm transition-colors duration-200 ease-calm ${
+                  className={`rounded-[3px] px-3.5 py-2 text-center unicorn-caption font-medium transition-colors duration-180 ease-unicorn ${
                     checked
-                      ? "bg-ivory-text text-onyx-canvas font-medium"
-                      : "text-ash-text hover:text-ivory-text"
+                      ? "bg-chalk text-void"
+                      : "text-fog hover:bg-slate hover:text-pearl"
                   }`}
                 >
                   {option}
@@ -168,14 +147,14 @@ export function InquiryForm() {
         <div>
           <span
             id="label-timeline"
-            className="block mercury-body-sm text-ash-text"
+            className="block unicorn-caption text-fog"
           >
             Plazo objetivo
           </span>
           <div
             role="radiogroup"
             aria-labelledby="label-timeline"
-            className="mt-3 grid grid-cols-2 gap-1.5 rounded-[24px] bg-obsidian-button p-1.5 sm:grid-cols-4 sm:rounded-[32px]"
+            className="mt-2.5 grid grid-cols-2 gap-1 rounded-[3px] border border-iron bg-charcoal p-1 sm:grid-cols-4"
           >
             {inquiryConfig.timelines.map((option) => {
               const checked = timeline === option;
@@ -186,10 +165,10 @@ export function InquiryForm() {
                   role="radio"
                   aria-checked={checked}
                   onClick={() => setTimeline(option)}
-                  className={`rounded-[20px] px-3 py-2.5 text-center mercury-body-sm tabular-nums transition-colors duration-200 ease-calm sm:rounded-[32px] ${
+                  className={`rounded-[3px] px-3 py-2 text-center unicorn-caption font-medium tabular-nums transition-colors duration-180 ease-unicorn ${
                     checked
-                      ? "bg-ivory-text text-onyx-canvas font-medium"
-                      : "text-ash-text hover:text-ivory-text"
+                      ? "bg-chalk text-void"
+                      : "text-fog hover:bg-slate hover:text-pearl"
                   }`}
                 >
                   {option}
@@ -203,7 +182,7 @@ export function InquiryForm() {
           <div>
             <label
               htmlFor="contact-name"
-              className="block mercury-body-sm text-ash-text"
+              className="block unicorn-caption text-fog"
             >
               Nombre
             </label>
@@ -216,14 +195,14 @@ export function InquiryForm() {
               value={name}
               onChange={(event) => setName(event.target.value)}
               placeholder="Tu nombre o el de tu equipo"
-              className="mt-2 w-full rounded-[32px] border border-slate-border/60 bg-onyx-canvas px-5 py-3 text-[16px] text-ivory-text placeholder:text-ash-text/65 transition-colors duration-200 ease-calm focus:border-mist-border focus:outline-none"
+              className="mt-2 w-full rounded-[3px] border border-fog/60 bg-charcoal px-3.5 py-2.5 text-[14px] text-chalk placeholder:text-ash transition-colors duration-180 ease-unicorn focus:border-lavender-beam focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="contact-email"
-              className="block mercury-body-sm text-ash-text"
+              className="block unicorn-caption text-fog"
             >
               Correo electrónico
             </label>
@@ -236,7 +215,7 @@ export function InquiryForm() {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="nombre@empresa.com"
-              className="mt-2 w-full rounded-[32px] border border-slate-border/60 bg-onyx-canvas px-5 py-3 text-[16px] text-ivory-text placeholder:text-ash-text/65 transition-colors duration-200 ease-calm focus:border-mist-border focus:outline-none"
+              className="mt-2 w-full rounded-[3px] border border-fog/60 bg-charcoal px-3.5 py-2.5 text-[14px] text-chalk placeholder:text-ash transition-colors duration-180 ease-unicorn focus:border-lavender-beam focus:outline-none"
             />
           </div>
         </div>
@@ -244,7 +223,7 @@ export function InquiryForm() {
         <div>
           <label
             htmlFor="contact-message"
-            className="block mercury-body-sm text-ash-text"
+            className="block unicorn-caption text-fog"
           >
             Contexto del proyecto
           </label>
@@ -256,7 +235,7 @@ export function InquiryForm() {
             value={message}
             onChange={(event) => setMessage(event.target.value)}
             placeholder="Qué problema resuelve tu producto, en qué etapa está hoy y qué necesitas lograr."
-            className="mt-2 w-full rounded-[16px] border border-slate-border/60 bg-onyx-canvas px-5 py-3.5 text-[16px] text-ivory-text placeholder:text-ash-text/65 transition-colors duration-200 ease-calm focus:border-mist-border focus:outline-none"
+            className="mt-2 w-full rounded-[3px] border border-fog/60 bg-charcoal px-3.5 py-2.5 text-[14px] text-chalk placeholder:text-ash transition-colors duration-180 ease-unicorn focus:border-lavender-beam focus:outline-none"
           />
         </div>
 
@@ -277,27 +256,27 @@ export function InquiryForm() {
           <button
             type="submit"
             disabled={submitState.status === "submitting"}
-            className="btn-mercury-cobalt px-7 py-3.5"
+            className="btn-unicorn-primary px-5 py-2.5"
           >
             {submitState.status === "submitting"
               ? "Enviando consulta..."
               : "Enviar consulta"}
           </button>
 
-          <p className="mercury-body-sm text-ash-text">
+          <p className="unicorn-caption text-fog">
             Respuesta habitual en menos de 24 horas hábiles.
           </p>
         </div>
 
         <div aria-live="polite" className="min-h-6">
           {submitState.status === "error" ? (
-            <p className="rounded-[12px] border border-mist-border/35 bg-onyx-canvas px-4 py-3 mercury-body-sm text-ivory-text">
+            <p className="rounded-[3px] border border-pearl/35 bg-charcoal px-4 py-2.5 unicorn-caption text-chalk">
               {submitState.message}
             </p>
           ) : null}
 
           {submitState.status === "success" ? (
-            <p className="rounded-[12px] border border-cobalt/70 bg-onyx-canvas px-4 py-3 mercury-body-sm text-ivory-text">
+            <p className="rounded-[3px] border border-lavender-beam bg-charcoal px-4 py-2.5 unicorn-caption text-chalk">
               {submitState.message}
             </p>
           ) : null}

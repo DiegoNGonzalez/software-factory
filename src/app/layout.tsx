@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Inter_Tight } from "next/font/google";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  weight: ["400", "500"],
+  variable: "--font-inter-tight",
   display: "swap",
 });
 
 const inter = Inter({
   subsets: ["latin"],
+  weight: ["400", "500"],
   variable: "--font-inter",
   display: "swap",
 });
@@ -34,7 +36,7 @@ export const metadata: Metadata = {
     description: siteConfig.seoDescription,
     images: [
       {
-        url: "/images/hero-mercury.jpg",
+        url: "/images/case-fintech-dark.jpg",
         width: 1600,
         height: 900,
         alt: `${siteConfig.name}, desarrollo de productos digitales a medida`,
@@ -45,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.name} | Desarrollador full-stack`,
     description: siteConfig.seoDescription,
-    images: ["/images/hero-mercury.jpg"],
+    images: ["/images/case-fintech-dark.jpg"],
   },
 };
 
@@ -57,9 +59,9 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${plusJakarta.variable} ${inter.variable} h-full antialiased`}
+      className={`${interTight.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-onyx-canvas text-ivory-text flex flex-col">
+      <body className="min-h-full bg-void text-pearl flex flex-col">
         {children}
       </body>
     </html>
