@@ -82,6 +82,7 @@
     justify-content: center;
     gap: 8px;
     border-radius: 8px;
+    border: 1px solid transparent;
     background-color: var(--accent);
     color: var(--accent-foreground);
     font-family: var(--font-sans);
