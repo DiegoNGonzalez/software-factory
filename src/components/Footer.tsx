@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowUpRightIcon, MailIcon } from "@/components/icons/src";
 import { siteConfig } from "@/data/site";
 
 export function Footer() {
@@ -22,32 +23,35 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-6 font-mono text-xs text-muted">
             <a
               href={`mailto:${siteConfig.email}`}
-              className="underline-offset-4 transition-colors hover:text-foreground hover:underline"
+              className="inline-flex items-center gap-1.5 underline-offset-4 transition-colors hover:text-foreground hover:underline"
             >
-              {siteConfig.email}
+              <MailIcon size={14} className="text-accent" />
+              <span>{siteConfig.email}</span>
             </a>
             <a
               href={siteConfig.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="underline-offset-4 transition-colors hover:text-foreground hover:underline"
+              className="inline-flex items-center gap-1 underline-offset-4 transition-colors hover:text-foreground hover:underline"
             >
-              GitHub -&gt;
+              <span>GitHub</span>
+              <ArrowUpRightIcon size={14} />
             </a>
             <a
               href={siteConfig.linkedinUrl}
               target="_blank"
               rel="noreferrer"
-              className="underline-offset-4 transition-colors hover:text-foreground hover:underline"
+              className="inline-flex items-center gap-1 underline-offset-4 transition-colors hover:text-foreground hover:underline"
             >
-              LinkedIn -&gt;
+              <span>LinkedIn</span>
+              <ArrowUpRightIcon size={14} />
             </a>
           </div>
         </div>
 
         <div className="mt-10 border-t border-border pt-6 flex flex-col gap-2 font-mono text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p className="tabular-nums">
-            {siteConfig.name} (@{siteConfig.handle}) // 2026
+            {siteConfig.name} (@{siteConfig.handle}) {"//"} 2026
           </p>
           <p>{siteConfig.roleTitle}</p>
         </div>

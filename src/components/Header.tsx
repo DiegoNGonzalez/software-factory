@@ -2,6 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import {
+  ArrowRightIcon,
+  CloseIcon,
+  MenuIcon,
+  MoonIcon,
+  SunIcon,
+} from "@/components/icons/src";
 import { siteConfig } from "@/data/site";
 
 export function Header() {
@@ -25,6 +32,8 @@ export function Header() {
     root.classList.toggle("dark", nextDark);
     setIsDark(nextDark);
   }
+
+  const themeLabel = isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro";
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
@@ -57,27 +66,30 @@ export function Header() {
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-            className="btn-amber-secondary px-3 py-2 font-mono text-xs"
+            aria-label={themeLabel}
+            title={themeLabel}
+            className="btn-amber-secondary h-9 w-9 p-0"
           >
-            {isDark ? "Claro" : "Oscuro"}
+            {isDark ? <SunIcon size={18} /> : <MoonIcon size={18} />}
           </button>
 
           <Link
             href="/#contacto"
             className="hidden md:inline-flex btn-amber-primary px-4 py-2"
           >
-            Iniciar proyecto
+            <span>Iniciar proyecto</span>
+            <ArrowRightIcon size={16} />
           </Link>
 
           <button
             type="button"
-            className="btn-amber-secondary px-3 py-2 md:hidden"
+            className="btn-amber-secondary h-9 w-9 p-0 md:hidden"
+            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMenuOpen((prev) => !prev)}
           >
-            {menuOpen ? "Cerrar" : "Menú"}
+            {menuOpen ? <CloseIcon size={18} /> : <MenuIcon size={18} />}
           </button>
         </div>
       </div>
@@ -107,7 +119,8 @@ export function Header() {
               onClick={() => setMenuOpen(false)}
               className="btn-amber-primary w-full py-2.5 text-center"
             >
-              Iniciar proyecto
+              <span>Iniciar proyecto</span>
+              <ArrowRightIcon size={16} />
             </Link>
           </div>
         </nav>

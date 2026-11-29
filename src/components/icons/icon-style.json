@@ -1,0 +1,77 @@
+{
+  "name": "warm-carbon-amber-outline",
+  "grid": 24,
+  "live": 20,
+  "paint": "stroke",
+  "stroke": {
+    "width": 1.75,
+    "linecap": "round",
+    "linejoin": "round"
+  },
+  "radius": {
+    "outer": 2,
+    "inner": 1
+  },
+  "prefix": "wca",
+  "tones": {
+    "line": {
+      "fallback": "currentColor",
+      "fallbackOpacity": 1
+    }
+  },
+  "palette": {
+    "light": {
+      "default": { "line": { "hex": "#57534e", "token": "--muted" } },
+      "hover": { "line": { "hex": "#1c1917", "token": "--foreground" } },
+      "active": { "line": { "hex": "#d97706", "token": "--accent" } },
+      "disabled": { "line": "#a8a29e" }
+    },
+    "dark": {
+      "default": { "line": { "hex": "#a8a29e", "token": "--muted" } },
+      "hover": { "line": { "hex": "#f5f5f4", "token": "--foreground" } },
+      "active": { "line": { "hex": "#f59e0b", "token": "--accent" } },
+      "disabled": { "line": "#57534e" }
+    }
+  },
+  "sizes": [16, 20, 24],
+  "darkMode": "class",
+  "darkSelector": [".dark"],
+  "rendering": "geometricPrecision",
+  "primaryCheck": true,
+  "context": {
+    "font": "Inter, system-ui, sans-serif",
+    "radius": 10,
+    "brand": "#d97706",
+    "onBrand": "#ffffff",
+    "surface": "#ffffff",
+    "sidebar": "#fafaf9",
+    "text": "#1c1917",
+    "border": "#e7e5e4",
+    "surfaceDark": "#1c1b19",
+    "sidebarDark": "#111110",
+    "textDark": "#f5f5f4",
+    "borderDark": "#292524"
+  },
+  "rationale": [
+    {
+      "decision": "outline, stroke 1.75, round caps and joins",
+      "because": "Existing inline SVGs use line construction with strokeWidth 1.5-1.6 on currentColor; 1.75 on a 24 grid scales cleanly alongside Inter and Satoshi headings",
+      "source": "scan_design_system.py (custom SVG traits)"
+    },
+    {
+      "decision": "outer radius 2, inner radius 1",
+      "because": "UI buttons and cards use rounded-lg (8px) and rounded-xl (12px); ~0.2x on a 24 grid gives 2px outer corners",
+      "source": "src/components/FeaturedProjects.tsx; src/components/InquiryForm.tsx"
+    },
+    {
+      "decision": "light/dark palette bound to --muted, --foreground, --accent",
+      "because": "Warm Carbon & Amber defines stone neutrals in :root and .dark with #d97706 / #f59e0b amber accents and flat 1px borders",
+      "source": "src/app/globals.css:5-27"
+    },
+    {
+      "decision": "darkMode class via .dark",
+      "because": "Tailwind v4 custom-variant dark toggles via .dark class on html",
+      "source": "src/app/globals.css:3"
+    }
+  ]
+}

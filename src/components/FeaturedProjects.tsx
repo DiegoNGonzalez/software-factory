@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons/src";
 import { caseStudies } from "@/data/site";
 
 export function FeaturedProjects() {
@@ -84,13 +85,15 @@ export function FeaturedProjects() {
                       href={`/proyectos/${project.slug}`}
                       className="btn-amber-primary px-4 py-2"
                     >
-                      Ver caso de estudio
+                      <span>Ver caso de estudio</span>
+                      <ArrowRightIcon size={16} />
                     </Link>
                     <Link
                       href="/#contacto"
-                      className="font-mono text-xs text-muted underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs text-muted underline-offset-4 transition-colors hover:text-foreground hover:underline"
                     >
-                      Consultar proyecto similar -&gt;
+                      <span>Consultar proyecto similar</span>
+                      <ArrowUpRightIcon size={14} />
                     </Link>
                   </div>
                 </div>

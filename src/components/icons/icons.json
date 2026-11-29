@@ -1,0 +1,228 @@
+{
+  "package": {
+    "name": "@diegonzalezdev/icons",
+    "version": "0.1.0"
+  },
+  "framework": "react",
+  "style": "./icon-style.json",
+  "icons": [
+    {
+      "name": "sun",
+      "label": "Modo claro",
+      "group": "navigation",
+      "tags": ["theme", "light", "sun"],
+      "shapes": [
+        { "tone": "line", "type": "circle", "cx": 12, "cy": 12, "r": 4 },
+        { "tone": "line", "type": "path", "d": "M12 3.5V5.2" },
+        { "tone": "line", "type": "path", "d": "M12 18.8v1.7" },
+        { "tone": "line", "type": "path", "d": "M3.5 12h1.7" },
+        { "tone": "line", "type": "path", "d": "M18.8 12h1.7" },
+        { "tone": "line", "type": "path", "d": "M6 6l1.2 1.2" },
+        { "tone": "line", "type": "path", "d": "M16.8 16.8L18 18" },
+        { "tone": "line", "type": "path", "d": "M18 6l-1.2 1.2" },
+        { "tone": "line", "type": "path", "d": "M7.2 16.8L6 18" }
+      ]
+    },
+    {
+      "name": "moon",
+      "label": "Modo oscuro",
+      "group": "navigation",
+      "tags": ["theme", "dark", "moon"],
+      "shapes": [
+        {
+          "tone": "line",
+          "type": "path",
+          "d": "M19.5 13.8A7.5 7.5 0 0 1 10.2 4.5a7.5 7.5 0 1 0 9.3 9.3z"
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "label": "Menú",
+      "group": "navigation",
+      "tags": ["nav", "drawer", "hamburger"],
+      "shapes": [
+        { "tone": "line", "type": "path", "d": "M4 6.5h16" },
+        { "tone": "line", "type": "path", "d": "M4 12h12" },
+        { "tone": "line", "type": "path", "d": "M4 17.5h16" }
+      ]
+    },
+    {
+      "name": "close",
+      "label": "Cerrar",
+      "group": "navigation",
+      "tags": ["dismiss", "cancel", "x"],
+      "shapes": [
+        { "tone": "line", "type": "path", "d": "M5.5 5.5l13 13" },
+        { "tone": "line", "type": "path", "d": "M18.5 5.5l-13 13" }
+      ]
+    },
+    {
+      "name": "arrow-right",
+      "label": "Ir adelante",
+      "group": "navigation",
+      "tags": ["arrow", "next", "forward"],
+      "shapes": [
+        { "tone": "line", "type": "path", "d": "M4.5 12h15" },
+        { "tone": "line", "type": "path", "d": "M13.5 6l6 6-6 6" }
+      ]
+    },
+    {
+      "name": "arrow-left",
+      "label": "Volver",
+      "group": "navigation",
+      "tags": ["arrow", "back", "previous"],
+      "shapes": [
+        { "tone": "line", "type": "path", "d": "M19.5 12h-15" },
+        { "tone": "line", "type": "path", "d": "M10.5 6l-6 6 6 6" }
+      ]
+    },
+    {
+      "name": "arrow-up-right",
+      "label": "Enlace externo",
+      "group": "navigation",
+      "tags": ["external", "link", "diagonal"],
+      "shapes": [
+        { "tone": "line", "type": "path", "d": "M6.5 17.5L17.5 6.5" },
+        { "tone": "line", "type": "path", "d": "M9 6.5h8.5V15" }
+      ]
+    },
+    {
+      "name": "rocket",
+      "label": "MVP en semanas",
+      "group": "services",
+      "tags": ["launch", "mvp", "speed"],
+      "shapes": [
+        {
+          "tone": "line",
+          "type": "path",
+          "d": "M12 3.5c3.4 2.2 5 6 4.8 10.2l-2.3 2.3H9.5L7.2 13.7C7 9.5 8.6 5.7 12 3.5z"
+        },
+        { "tone": "line", "type": "path", "d": "M7.3 12.2L4.5 14.2v2.8l3-1" },
+        { "tone": "line", "type": "path", "d": "M16.7 12.2l2.8 2v2.8l-3-1" },
+        { "tone": "line", "type": "circle", "cx": 12, "cy": 9.8, "r": 1.5 },
+        { "tone": "line", "type": "path", "d": "M10 18.5l2 2 2-2" }
+      ]
+    },
+    {
+      "name": "layers",
+      "label": "Producto a medida",
+      "group": "services",
+      "tags": ["architecture", "stack", "platform"],
+      "shapes": [
+        { "tone": "line", "type": "path", "d": "M12 4L3.5 8.2 12 12.4l8.5-4.2L12 4z" },
+        { "tone": "line", "type": "path", "d": "M3.5 12L12 16.2l8.5-4.2" },
+        { "tone": "line", "type": "path", "d": "M3.5 15.8L12 20l8.5-4.2" }
+      ]
+    },
+    {
+      "name": "repeat",
+      "label": "Acompañamiento mensual",
+      "group": "services",
+      "tags": ["retainer", "cycle", "continuous"],
+      "shapes": [
+        { "tone": "line", "type": "path", "d": "M16.5 4.5l3 3-3 3" },
+        { "tone": "line", "type": "path", "d": "M4.5 12V9.5a2 2 0 0 1 2-2h13" },
+        { "tone": "line", "type": "path", "d": "M7.5 19.5l-3-3 3-3" },
+        { "tone": "line", "type": "path", "d": "M19.5 12v2.5a2 2 0 0 1-2 2h-13" }
+      ]
+    },
+    {
+      "name": "compass",
+      "label": "Alcance realista",
+      "group": "process",
+      "tags": ["scope", "strategy", "direction"],
+      "shapes": [
+        { "tone": "line", "type": "circle", "cx": 12, "cy": 12, "r": 8.5 },
+        {
+          "tone": "line",
+          "type": "path",
+          "d": "M15.2 8.8l-1.9 4.5-4.5 1.9 1.9-4.5 4.5-1.9z"
+        }
+      ]
+    },
+    {
+      "name": "terminal",
+      "label": "Entregas verificables",
+      "group": "process",
+      "tags": ["deploy", "cli", "engineering"],
+      "shapes": [
+        { "tone": "line", "type": "rect", "x": 3.5, "y": 4.5, "width": 17, "height": 15, "rx": 2 },
+        { "tone": "line", "type": "path", "d": "M7.5 9.5l3 2.5-3 2.5" },
+        { "tone": "line", "type": "path", "d": "M12.5 15h4" }
+      ]
+    },
+    {
+      "name": "cpu",
+      "label": "Arquitectura legible",
+      "group": "process",
+      "tags": ["system", "backend", "compute"],
+      "shapes": [
+        { "tone": "line", "type": "rect", "x": 6.5, "y": 6.5, "width": 11, "height": 11, "rx": 2 },
+        { "tone": "line", "type": "rect", "x": 10, "y": 10, "width": 4, "height": 4, "rx": 0.8 },
+        { "tone": "line", "type": "path", "d": "M9.5 3.5v3" },
+        { "tone": "line", "type": "path", "d": "M14.5 3.5v3" },
+        { "tone": "line", "type": "path", "d": "M9.5 17.5v3" },
+        { "tone": "line", "type": "path", "d": "M14.5 17.5v3" },
+        { "tone": "line", "type": "path", "d": "M3.5 9.5h3" },
+        { "tone": "line", "type": "path", "d": "M3.5 14.5h3" },
+        { "tone": "line", "type": "path", "d": "M17.5 9.5h3" },
+        { "tone": "line", "type": "path", "d": "M17.5 14.5h3" }
+      ]
+    },
+    {
+      "name": "key",
+      "label": "Propiedad del repositorio",
+      "group": "process",
+      "tags": ["ownership", "access", "security"],
+      "shapes": [
+        { "tone": "line", "type": "circle", "cx": 8, "cy": 12, "r": 4 },
+        { "tone": "line", "type": "path", "d": "M12 12h8.5" },
+        { "tone": "line", "type": "path", "d": "M17.5 12v3.5" },
+        { "tone": "line", "type": "path", "d": "M20.5 12v2.5" }
+      ]
+    },
+    {
+      "name": "check",
+      "label": "Incluido",
+      "group": "actions",
+      "tags": ["done", "ok", "included"],
+      "shapes": [
+        { "tone": "line", "type": "path", "d": "M4.5 12.5l5 5 10-10" }
+      ]
+    },
+    {
+      "name": "calendar",
+      "label": "Agendar llamada",
+      "group": "actions",
+      "tags": ["schedule", "meeting", "call"],
+      "shapes": [
+        { "tone": "line", "type": "rect", "x": 3.5, "y": 5.5, "width": 17, "height": 15, "rx": 2 },
+        { "tone": "line", "type": "path", "d": "M8 3.5v4" },
+        { "tone": "line", "type": "path", "d": "M16 3.5v4" },
+        { "tone": "line", "type": "path", "d": "M3.5 10h17" },
+        { "tone": "line", "paint": "fill", "type": "circle", "cx": 15.5, "cy": 14.5, "r": 1.1 }
+      ]
+    },
+    {
+      "name": "mail",
+      "label": "Correo directo",
+      "group": "actions",
+      "tags": ["email", "contact", "message"],
+      "shapes": [
+        { "tone": "line", "type": "rect", "x": 3.5, "y": 5.5, "width": 17, "height": 13, "rx": 2 },
+        { "tone": "line", "type": "path", "d": "M4.5 7l7.5 5.5L19.5 7" }
+      ]
+    },
+    {
+      "name": "send",
+      "label": "Enviar consulta",
+      "group": "actions",
+      "tags": ["submit", "paper-plane", "dispatch"],
+      "shapes": [
+        { "tone": "line", "type": "path", "d": "M20 4.5L10.5 14" },
+        { "tone": "line", "type": "path", "d": "M20 4.5l-6 15.5-3.5-6-6-3.5L20 4.5z" }
+      ]
+    }
+  ]
+}

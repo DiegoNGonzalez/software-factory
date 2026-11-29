@@ -1,5 +1,6 @@
-import { siteConfig } from "@/data/site";
+import { ArrowUpRightIcon, CalendarIcon, MailIcon } from "@/components/icons/src";
 import { InquiryForm } from "@/components/InquiryForm";
+import { siteConfig } from "@/data/site";
 
 export function ContactSection() {
   return (
@@ -37,21 +38,9 @@ export function ContactSection() {
                     rel="noreferrer"
                     className="btn-amber-secondary px-4 py-2"
                   >
+                    <CalendarIcon size={16} className="text-accent" />
                     <span>Agendar llamada de 30 minutos</span>
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      className="h-4 w-4 text-accent"
-                    >
-                      <path
-                        d="M4.5 11.5L11.5 4.5m0 0H5.75m5.75 0v5.75"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+                    <ArrowUpRightIcon size={14} className="text-accent" />
                   </a>
                 </div>
               </div>
@@ -63,9 +52,10 @@ export function ContactSection() {
                 <div>
                   <a
                     href={`mailto:${siteConfig.email}`}
-                    className="mt-1.5 inline-block font-mono text-sm text-foreground underline-offset-4 transition-colors hover:text-accent hover:underline"
+                    className="mt-1.5 inline-flex items-center gap-2 font-mono text-sm text-foreground underline-offset-4 transition-colors hover:text-accent hover:underline"
                   >
-                    {siteConfig.email}
+                    <MailIcon size={15} className="text-accent" />
+                    <span>{siteConfig.email}</span>
                   </a>
                 </div>
                 <p className="mt-3 font-sans text-xs text-muted">

@@ -4,6 +4,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  CheckIcon,
+} from "@/components/icons/src";
 import { caseStudies, getCaseStudyBySlug, siteConfig } from "@/data/site";
 
 type CaseStudyPageProps = {
@@ -64,7 +69,8 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             href="/#proyectos"
             className="btn-amber-secondary px-3.5 py-2 font-mono text-xs"
           >
-            &lt;- Volver a proyectos
+            <ArrowLeftIcon size={14} />
+            <span>Volver a proyectos</span>
           </Link>
 
           <div className="mt-8 max-w-4xl">
@@ -121,7 +127,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
           <div className="mt-14 grid grid-cols-1 gap-10 border-b border-border pb-12 md:grid-cols-12">
             <div className="md:col-span-4">
-              <span className="font-mono text-xs text-accent">01 // RETO</span>
+              <span className="font-mono text-xs text-accent">01 {"//"} RETO</span>
               <h2 className="mt-2 font-display text-2xl font-bold text-foreground md:text-3xl">
                 El desafío
               </h2>
@@ -141,7 +147,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           <div className="mt-12 grid grid-cols-1 gap-10 border-b border-border pb-12 md:grid-cols-12">
             <div className="md:col-span-4">
               <span className="font-mono text-xs text-accent">
-                02 // SOLUCIÓN
+                02 {"//"} SOLUCIÓN
               </span>
               <h2 className="mt-2 font-display text-2xl font-bold text-foreground md:text-3xl">
                 Decisiones de arquitectura
@@ -153,20 +159,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                   key={decision}
                   className="flex items-start gap-3 font-sans text-base leading-relaxed text-muted"
                 >
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    className="mt-1 h-4 w-4 shrink-0 text-accent"
-                  >
-                    <path
-                      d="M3.5 8.5L6.5 11.5L12.5 5"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <CheckIcon size={16} className="mt-1 shrink-0 text-accent" />
                   <span>{decision}</span>
                 </li>
               ))}
@@ -176,7 +169,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           <div className="mt-12 grid grid-cols-1 gap-10 border-b border-border pb-12 md:grid-cols-12">
             <div className="md:col-span-4">
               <span className="font-mono text-xs text-accent">
-                03 // IMPACTO
+                03 {"//"} IMPACTO
               </span>
               <h2 className="mt-2 font-display text-2xl font-bold text-foreground md:text-3xl">
                 Impacto y resultados
@@ -192,20 +185,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                     key={result}
                     className="flex items-start gap-3 font-sans text-base leading-relaxed text-muted"
                   >
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      className="mt-1 h-4 w-4 shrink-0 text-accent"
-                    >
-                      <path
-                        d="M3.5 8.5L6.5 11.5L12.5 5"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+                    <CheckIcon size={16} className="mt-1 shrink-0 text-accent" />
                     <span>{result}</span>
                   </li>
                 ))}
@@ -227,7 +207,8 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                 href="/#contacto"
                 className="btn-amber-primary px-6 py-3"
               >
-                Iniciar proyecto
+                <span>Iniciar proyecto</span>
+                <ArrowRightIcon size={16} />
               </Link>
             </div>
           </div>
@@ -239,9 +220,10 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               </span>
               <Link
                 href={`/proyectos/${nextProject.slug}`}
-                className="font-mono text-sm text-foreground underline-offset-4 transition-colors hover:text-accent hover:underline"
+                className="inline-flex items-center gap-2 font-mono text-sm text-foreground underline-offset-4 transition-colors hover:text-accent hover:underline"
               >
-                {nextProject.title} -&gt;
+                <span>{nextProject.title}</span>
+                <ArrowRightIcon size={15} />
               </Link>
             </div>
           ) : null}

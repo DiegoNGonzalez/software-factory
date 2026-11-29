@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { SendIcon } from "@/components/icons/src";
 import { inquiryConfig } from "@/data/site";
 
 type SubmitState =
@@ -269,9 +270,12 @@ export function InquiryForm() {
             disabled={submitState.status === "submitting"}
             className="btn-amber-primary px-6 py-2.5"
           >
-            {submitState.status === "submitting"
-              ? "Enviando consulta..."
-              : "Enviar consulta"}
+            <SendIcon size={16} />
+            <span>
+              {submitState.status === "submitting"
+                ? "Enviando consulta..."
+                : "Enviar consulta"}
+            </span>
           </button>
 
           <p className="font-mono text-xs text-muted">

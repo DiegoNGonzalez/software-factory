@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRightIcon } from "@/components/icons/src";
 import { siteConfig } from "@/data/site";
 
 export function Hero() {
@@ -27,27 +28,15 @@ export function Hero() {
               className="btn-amber-primary px-6 py-3"
             >
               <span>{hero.ctaLabel}</span>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 16 16"
-                fill="none"
-                className="h-4 w-4"
-              >
-                <path
-                  d="M3.5 8h9m0 0L9 4.5M12.5 8L9 11.5"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <ArrowRightIcon size={16} />
             </Link>
 
             <Link
               href="#proyectos"
-              className="font-mono text-xs text-muted underline-offset-4 transition-colors hover:text-foreground hover:underline"
+              className="inline-flex items-center gap-1.5 font-mono text-xs text-muted underline-offset-4 transition-colors hover:text-foreground hover:underline"
             >
-              Ver proyectos -&gt;
+              <span>Ver proyectos</span>
+              <ArrowRightIcon size={14} />
             </Link>
           </div>
         </div>

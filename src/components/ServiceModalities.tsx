@@ -1,11 +1,26 @@
 "use client";
 
 import { useState, type KeyboardEvent } from "react";
+import {
+  ArrowRightIcon,
+  CheckIcon,
+  LayersIcon,
+  RepeatIcon,
+  RocketIcon,
+  type Icon,
+} from "@/components/icons/src";
 import { serviceModalities } from "@/data/site";
+
+const modalityIcons: Record<string, Icon> = {
+  mvp: RocketIcon,
+  custom: LayersIcon,
+  retainer: RepeatIcon,
+};
 
 export function ServiceModalities() {
   const [activeIndex, setActiveIndex] = useState(0);
   const active = serviceModalities[activeIndex];
+  const ActiveIcon = modalityIcons[active.id] ?? RocketIcon;
 
   const handleKeyDown = (
     event: KeyboardEvent<HTMLButtonElement>,
@@ -63,6 +78,7 @@ export function ServiceModalities() {
           >
             {serviceModalities.map((modality, index) => {
               const selected = index === activeIndex;
+              const TabIcon = modalityIcons[modality.id] ?? RocketIcon;
               return (
                 <button
                   key={modality.id}
@@ -74,13 +90,14 @@ export function ServiceModalities() {
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setActiveIndex(index)}
                   onKeyDown={(event) => handleKeyDown(event, index)}
-                  className={`rounded-lg px-4 py-2 text-left text-sm transition-colors sm:text-center ${
+                  className={`inline-flex items-center justify-start gap-2 rounded-lg px-4 py-2 text-sm transition-colors sm:justify-center ${
                     selected
                       ? "bg-accent font-semibold text-accent-foreground"
                       : "font-medium text-muted hover:text-foreground"
                   }`}
                 >
-                  {modality.label}
+                  <TabIcon size={16} />
+                  <span>{modality.label}</span>
                 </button>
               );
             })}
@@ -95,15 +112,20 @@ export function ServiceModalities() {
             <div className="flex flex-col justify-between md:col-span-6">
               <div>
                 <div className="flex items-center justify-between gap-4">
-                  <h3 className="font-display text-2xl font-bold text-foreground">
-                    {active.label}
-                  </h3>
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-accent">
+                      <ActiveIcon size={18} />
+                    </span>
+                    <h3 className="font-display text-2xl font-bold text-foreground">
+                      {active.label}
+                    </h3>
+                  </div>
                   <span className="font-mono text-xs text-accent tabular-nums">
                     {active.timeline}
                   </span>
                 </div>
 
-                <p className="mt-3 font-sans text-sm leading-relaxed text-muted">
+                <p className="mt-4 font-sans text-sm leading-relaxed text-muted">
                   {active.summary}
                 </p>
 
@@ -123,7 +145,8 @@ export function ServiceModalities() {
                   onClick={handleSelectModalityCta}
                   className="btn-amber-primary px-5 py-2.5"
                 >
-                  Consultar por {active.label.toLowerCase()}
+                  <span>Consultar por {active.label.toLowerCase()}</span>
+                  <ArrowRightIcon size={16} />
                 </a>
               </div>
             </div>
@@ -138,20 +161,7 @@ export function ServiceModalities() {
                     key={item}
                     className="flex items-start gap-3 font-sans text-sm leading-relaxed text-foreground"
                   >
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      className="mt-0.5 h-4 w-4 shrink-0 text-accent"
-                    >
-                      <path
-                        d="M3.5 8.5L6.5 11.5L12.5 5"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+                    <CheckIcon size={16} className="mt-0.5 shrink-0 text-accent" />
                     <span>{item}</span>
                   </li>
                 ))}
