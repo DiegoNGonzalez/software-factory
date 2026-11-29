@@ -26,8 +26,6 @@ export interface SiteConfig {
     supportingCopy: string;
     ctaLabel: string;
     ctaHref: string;
-    stageImage: string;
-    stageAlt: string;
   };
   nav: NavItem[];
   footerTagline: string;
@@ -77,8 +75,8 @@ export const siteConfig: SiteConfig = {
   roleTitle: "Desarrollador full-stack de productos digitales",
   email: "hola@diegonzalezdev.com",
   calUrl: "https://cal.com/diegonzalezdev/30min",
-  githubUrl: "https://github.com/diegonzalezdev",
-  linkedinUrl: "https://linkedin.com/in/diegonzalezdev",
+  githubUrl: "https://github.com/diegongonzalez",
+  linkedinUrl: "https://linkedin.com/in/diegongonzalez",
   location: "Trabajo remoto para equipos en Latinoamérica y España.",
   seoDescription:
     "Diseño y desarrollo aplicaciones web para startups y empresas que buscan velocidad de salida sin sacrificar calidad técnica.",
@@ -88,9 +86,6 @@ export const siteConfig: SiteConfig = {
       "Diseño y desarrollo aplicaciones web para startups y empresas que buscan velocidad de salida sin sacrificar calidad técnica.",
     ctaLabel: "Iniciar un proyecto",
     ctaHref: "#contacto",
-    stageImage: "/images/hero-mercury.jpg",
-    stageAlt:
-      "Paisaje alpino nocturno en hora azul con estudio minimalista para diseño y desarrollo de productos digitales",
   },
   nav: [
     { label: "Proyectos", href: "/#proyectos" },

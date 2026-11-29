@@ -170,7 +170,7 @@ export function InquiryForm() {
           <div
             role="radiogroup"
             aria-labelledby="label-timeline"
-            className="mt-2.5 grid grid-cols-2 gap-1.5 rounded-xl border border-border bg-background p-1.5 sm:grid-cols-4"
+            className="mt-2.5 grid grid-cols-1 gap-1.5 rounded-xl border border-border bg-background p-1.5 sm:grid-cols-2"
           >
             {inquiryConfig.timelines.map((option) => {
               const checked = timeline === option;
@@ -181,7 +181,7 @@ export function InquiryForm() {
                   role="radio"
                   aria-checked={checked}
                   onClick={() => setTimeline(option)}
-                  className={`rounded-lg px-3 py-2 text-center text-sm tabular-nums transition-colors ${
+                  className={`whitespace-nowrap rounded-lg px-3.5 py-2 text-center text-sm tabular-nums transition-colors ${
                     checked
                       ? "bg-accent font-semibold text-accent-foreground"
                       : "font-medium text-muted hover:text-foreground"
@@ -270,7 +270,7 @@ export function InquiryForm() {
             value={message}
             onChange={(event) => setMessage(event.target.value)}
             placeholder="Qué problema resuelve tu producto, en qué etapa está hoy y qué necesitas lograr."
-            className="mt-2 w-full rounded-lg border border-border bg-background px-3.5 py-2.5 font-sans text-sm text-foreground placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none"
+            className="mt-2 w-full resize-none rounded-lg border border-border bg-background px-3.5 py-2.5 font-sans text-sm text-foreground placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none"
           />
         </div>
 
