@@ -8,6 +8,7 @@ interface ContactPayload {
   timeline?: unknown;
   message?: unknown;
   website?: unknown;
+  honeypot?: unknown;
 }
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
@@ -79,7 +80,7 @@ export async function POST(request: Request) {
     );
   }
 
-  if (typeof body.website === "string" && body.website.trim().length > 0) {
+  if (typeof body.honeypot === "string" && body.honeypot.trim().length > 0) {
     return NextResponse.json({ ok: true });
   }
 
@@ -90,6 +91,7 @@ export async function POST(request: Request) {
   const timeline =
     typeof body.timeline === "string" ? body.timeline.trim() : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
+  const website = typeof body.website === "string" ? body.website.trim() : "";
 
   if (name.length < 2 || name.length > 100) {
     return NextResponse.json(
@@ -133,6 +135,16 @@ export async function POST(request: Request) {
     );
   }
 
+  if (website.length > 200) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: "El sitio web no puede superar los 200 caracteres.",
+      },
+      { status: 400 }
+    );
+  }
+
   const resendApiKey = process.env.RESEND_API_KEY?.trim();
   const toEmail = (process.env.CONTACT_TO_EMAIL || siteConfig.email).trim();
   const fromEmail = (
@@ -146,6 +158,7 @@ export async function POST(request: Request) {
       email,
       projectType,
       timeline,
+      website: website || undefined,
       message,
       receivedAt: new Date().toISOString(),
     });
@@ -175,6 +188,7 @@ export async function POST(request: Request) {
           `Correo: ${email}`,
           `Tipo de proyecto: ${projectType}`,
           `Plazo objetivo: ${timeline}`,
+          ...(website ? [`Sitio web: ${website}`] : []),
           "",
           "Contexto:",
           message,
@@ -186,6 +200,7 @@ export async function POST(request: Request) {
             <p><strong>Correo:</strong> ${escapeHtml(email)}</p>
             <p><strong>Tipo de proyecto:</strong> ${escapeHtml(projectType)}</p>
             <p><strong>Plazo objetivo:</strong> ${escapeHtml(timeline)}</p>
+            ${website ? `<p><strong>Sitio web:</strong> ${escapeHtml(website)}</p>` : ""}
             <hr style="border: 0; border-top: 1px solid #D6DBD4; margin: 20px 0;" />
             <p style="white-space: pre-wrap;">${escapeHtml(message)}</p>
           </div>

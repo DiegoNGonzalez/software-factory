@@ -15,8 +15,9 @@ export function InquiryForm() {
   const [timeline, setTimeline] = useState(inquiryConfig.timelines[1]);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
   const [website, setWebsite] = useState("");
+  const [message, setMessage] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [submitState, setSubmitState] = useState<SubmitState>({ status: "idle" });
 
   useEffect(() => {
@@ -35,6 +36,7 @@ export function InquiryForm() {
 
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();
+    const trimmedWebsite = website.trim();
     const trimmedMessage = message.trim();
 
     if (trimmedName.length < 2) {
@@ -73,8 +75,9 @@ export function InquiryForm() {
           email: trimmedEmail,
           projectType,
           timeline,
+          website: trimmedWebsite,
           message: trimmedMessage,
-          website,
+          honeypot,
         }),
       });
 
@@ -100,12 +103,13 @@ export function InquiryForm() {
         mode: data.mode,
         message:
           data.message ||
-          "Consulta recibida. Te responderé en menos de 24 horas hábiles.",
+          "Consulta recibida. Te responderé en menos de 24 h hábiles.",
       });
       setName("");
       setEmail("");
-      setMessage("");
       setWebsite("");
+      setMessage("");
+      setHoneypot("");
     } catch {
       setSubmitState({
         status: "error",
@@ -234,6 +238,25 @@ export function InquiryForm() {
 
         <div>
           <label
+            htmlFor="contact-website"
+            className="block font-mono text-xs tracking-wider text-muted"
+          >
+            SITIO WEB (OPCIONAL)
+          </label>
+          <input
+            id="contact-website"
+            name="website"
+            type="url"
+            autoComplete="url"
+            value={website}
+            onChange={(event) => setWebsite(event.target.value)}
+            placeholder="https://tuempresa.com"
+            className="mt-2 w-full rounded-lg border border-border bg-background px-3.5 py-2.5 font-sans text-sm text-foreground placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label
             htmlFor="contact-message"
             className="block font-mono text-xs tracking-wider text-muted"
           >
@@ -252,15 +275,15 @@ export function InquiryForm() {
         </div>
 
         <div className="sr-only" aria-hidden="true">
-          <label htmlFor="contact-website">Sitio web</label>
+          <label htmlFor="contact-company-code">Empresa</label>
           <input
-            id="contact-website"
-            name="website"
+            id="contact-company-code"
+            name="honeypot"
             type="text"
             tabIndex={-1}
             autoComplete="off"
-            value={website}
-            onChange={(event) => setWebsite(event.target.value)}
+            value={honeypot}
+            onChange={(event) => setHoneypot(event.target.value)}
           />
         </div>
 
@@ -279,7 +302,7 @@ export function InquiryForm() {
           </button>
 
           <p className="font-mono text-xs text-muted">
-            Respuesta habitual &lt; 24h hábiles
+            Respuesta habitual en menos de 24 h hábiles
           </p>
         </div>
 

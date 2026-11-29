@@ -22,11 +22,11 @@ export function EngineeringApproach() {
               03 {"//"} FORMA DE TRABAJO
             </span>
             <h2 className="mt-3 font-display text-3xl font-bold text-foreground md:text-4xl">
-              Ingeniería directa, entregas verificables cada semana
+              Trato directo y avance visible desde la primera semana.
             </h2>
           </div>
           <p className="max-w-[44ch] font-sans text-sm leading-relaxed text-muted">
-            Sin capas intermedias ni reuniones innecesarias. Trabajas directamente con la persona que diseña la arquitectura, escribe el código y despliega tu producto.
+            Sin intermediarios ni reuniones de relleno. Trabajas mano a mano con quien diseña la arquitectura, escribe el código y despliega el producto.
           </p>
         </div>
 

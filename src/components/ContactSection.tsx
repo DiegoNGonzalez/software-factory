@@ -13,10 +13,10 @@ export function ContactSection() {
                 04 {"//"} CONTACTO
               </span>
               <h2 className="mt-3 font-display text-3xl font-bold text-foreground md:text-4xl">
-                Cuéntame qué necesitas construir
+                Hablemos de tu próximo proyecto.
               </h2>
               <p className="mt-4 max-w-[42ch] font-sans text-sm leading-relaxed text-muted">
-                Compárteme el contexto de tu producto y te responderé con una propuesta de próximos pasos, alcance sugerido y disponibilidad.
+                Comparte un breve contexto de lo que buscas construir y te responderé con próximos pasos, alcance estimado y disponibilidad.
               </p>
             </div>
 
@@ -26,10 +26,10 @@ export function ContactSection() {
                   LLAMADA INICIAL
                 </span>
                 <p className="mt-2 font-display text-xl font-bold text-foreground">
-                  ¿Prefieres conversarlo en vivo?
+                  ¿Prefieres revisarlo en vivo?
                 </p>
                 <p className="mt-2 max-w-[40ch] font-sans text-sm leading-relaxed text-muted">
-                  Reserva una videollamada de 30 minutos para revisar tu idea, validar viabilidad técnica y definir cómo arrancar.
+                  Agenda una videollamada de 30 minutos para evaluar viabilidad técnica y definir cómo empezar.
                 </p>
                 <div className="mt-5">
                   <a

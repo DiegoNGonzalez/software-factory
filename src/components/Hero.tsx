@@ -11,7 +11,7 @@ export function Hero() {
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
           <span className="font-mono text-xs tracking-wider text-accent">
-            00 {"//"} FULL-STACK &amp; PRODUCTOS DIGITALES
+            00 {"//"} FULL-STACK &amp; PRODUCTO
           </span>
 
           <h1 className="mt-5 font-display text-[clamp(2.6rem,6vw,4.75rem)] font-black leading-[0.98] text-foreground">
@@ -35,7 +35,7 @@ export function Hero() {
               href="#proyectos"
               className="inline-flex items-center gap-1.5 font-mono text-xs text-muted underline-offset-4 transition-colors hover:text-foreground hover:underline"
             >
-              <span>Ver proyectos</span>
+              <span>Ver casos</span>
               <ArrowRightIcon size={14} />
             </Link>
           </div>

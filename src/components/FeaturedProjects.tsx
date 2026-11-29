@@ -13,11 +13,11 @@ export function FeaturedProjects() {
               01 {"//"} PROYECTOS SELECCIONADOS
             </span>
             <h2 className="mt-3 font-display text-3xl font-bold text-foreground md:text-4xl">
-              Productos construidos para crecer
+              Soluciones construidas para operar en el mundo real.
             </h2>
           </div>
           <p className="max-w-[44ch] font-sans text-sm leading-relaxed text-muted">
-            Cada proyecto resuelve un cuello de botella real de negocio, desde la validación inicial hasta operaciones diarias críticas.
+            Sistemas diseñados para resolver problemas concretos de negocio, desde la primera versión hasta la operación diaria.
           </p>
         </div>
 
@@ -92,7 +92,7 @@ export function FeaturedProjects() {
                       href="/#contacto"
                       className="inline-flex items-center gap-1.5 font-mono text-xs text-muted underline-offset-4 transition-colors hover:text-foreground hover:underline"
                     >
-                      <span>Consultar proyecto similar</span>
+                      <span>Quiero algo similar</span>
                       <ArrowUpRightIcon size={14} />
                     </Link>
                   </div>

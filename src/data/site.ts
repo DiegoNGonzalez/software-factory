@@ -1,7 +1,7 @@
 /**
  * ARCHIVO CENTRAL DE CONTENIDO EDITABLE
  * --------------------------------------------------------------------------
- * Edita este archivo para actualizar tu biografia, enlaces de contacto,
+ * Edita este archivo para actualizar tu biografía, enlaces de contacto,
  * proyectos publicados, modalidades de servicio y opciones del formulario
  * sin tener que tocar los componentes de la interfaz.
  */
@@ -57,6 +57,7 @@ export interface ServiceModality {
   idealFor: string;
   summary: string;
   deliverables: string[];
+  ctaLabel: string;
   recommendedProjectType: string;
 }
 
@@ -78,14 +79,14 @@ export const siteConfig: SiteConfig = {
   calUrl: "https://cal.com/diegonzalezdev/30min",
   githubUrl: "https://github.com/diegonzalezdev",
   linkedinUrl: "https://linkedin.com/in/diegonzalezdev",
-  location: "Trabajo remoto para equipos en Latinoamérica y España",
+  location: "Trabajo remoto para equipos en Latinoamérica y España.",
   seoDescription:
-    "Diseño y desarrollo de MVPs, aplicaciones web y plataformas a medida para startups y empresas en español.",
+    "Diseño y desarrollo aplicaciones web para startups y empresas que buscan velocidad de salida sin sacrificar calidad técnica.",
   hero: {
-    headline: "Software a medida que pasa de idea a producción",
+    headline: "Software a medida, de la arquitectura a producción.",
     supportingCopy:
-      "Diseño y construyo productos digitales full-stack para startups y empresas que necesitan lanzar rápido y escalar con código mantenible.",
-    ctaLabel: "Iniciar proyecto",
+      "Diseño y desarrollo aplicaciones web para startups y empresas que buscan velocidad de salida sin sacrificar calidad técnica.",
+    ctaLabel: "Iniciar un proyecto",
     ctaHref: "#contacto",
     stageImage: "/images/hero-mercury.jpg",
     stageAlt:
@@ -98,7 +99,7 @@ export const siteConfig: SiteConfig = {
     { label: "Contacto", href: "/#contacto" },
   ],
   footerTagline:
-    "Desarrollo full-stack orientado a producto, arquitectura clara y entregas verificables cada semana.",
+    "Ingeniería full-stack orientada a producto. Arquitectura clara y foco en resultados.",
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -106,7 +107,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "tesoreria-pulso",
     title: "Pulso Tesorería",
     client: "Pulso Finanzas B2B",
-    sector: "Fintech y SaaS B2B",
+    sector: "Fintech & SaaS B2B",
     timeline: "10 semanas",
     role: "Arquitectura y desarrollo full-stack",
     stack: "Next.js, TypeScript, PostgreSQL, Prisma, Stripe",
@@ -136,14 +137,14 @@ export const caseStudies: CaseStudy[] = [
     slug: "rutas-norte",
     title: "Rutas Norte",
     client: "Operadora Logística Norte",
-    sector: "Logística y operaciones",
+    sector: "Logística & Operaciones",
     timeline: "12 semanas",
     role: "Desarrollo full-stack e infraestructura tiempo real",
     stack: "React, Node.js, WebSockets, PostGIS, AWS",
     summary:
       "Sistema de despacho y monitoreo de flota en vivo para coordinar entregas urbanas con alertas tempranas de desvío.",
     outcomeHeadline:
-      "Elevó la puntualidad de entregas en ruta del 78% al 94% en los primeros tres meses de operación.",
+      "Elevó la puntualidad de entregas en ruta del 78% al 94% durante los primeros tres meses.",
     image: "/images/case-logistics-dark.jpg",
     imageAlt:
       "Panel nocturno de despacho logístico con rutas activas en cobalto y telemetría de flota en tiempo real",
@@ -166,14 +167,14 @@ export const caseStudies: CaseStudy[] = [
     slug: "agenda-clara",
     title: "Agenda Clara",
     client: "Red de Clínicas Valle",
-    sector: "Salud digital",
+    sector: "Salud Digital",
     timeline: "8 semanas",
     role: "Diseño técnico y desarrollo end-to-end",
     stack: "Next.js, TypeScript, Supabase, WhatsApp API",
     summary:
       "Portal de turnos médicos y coordinación clínica con recordatorios automáticos y reprogramación sin intervención telefónica.",
     outcomeHeadline:
-      "Disminuyó un 41% el ausentismo de pacientes en tres sedes mediante confirmación directa por mensajería.",
+      "Disminuyó un 41% el ausentismo de pacientes en tres sedes mediante confirmaciones automatizadas por mensajería.",
     image: "/images/case-healthtech-dark.jpg",
     imageAlt:
       "Interfaz oscura minimalista para gestión clínica con calendario semanal en marfil y bloques activos en cobalto",
@@ -199,69 +200,75 @@ export const serviceModalities: ServiceModality[] = [
     id: "mvp",
     label: "MVP en semanas",
     timeline: "4 a 6 semanas",
-    idealFor: "Fundadores y equipos que necesitan validar un producto en el mercado con usuarios reales.",
+    idealFor:
+      "Fundadores y equipos que necesitan salir al mercado con usuarios reales cuanto antes.",
     summary:
-      "Definimos el alcance mínimo con impacto real, construimos el núcleo funcional completo y lo dejamos desplegado listo para cobrar o validar tracción.",
+      "Recortamos lo accesorio, construimos el núcleo funcional completo y lo dejamos en producción listo para validar tracción o empezar a cobrar.",
     deliverables: [
-      "Sesión inicial de definición técnica y recorte inteligente de alcance",
-      "Aplicación web responsive con autenticación, base de datos y flujos clave",
-      "Integración de pagos, notificaciones o APIs esenciales del negocio",
-      "Despliegue en producción, dominio configurado y guía de uso",
+      "Definición técnica inicial y priorización de funcionalidades.",
+      "Aplicación web responsive con autenticación, base de datos y flujos principales.",
+      "Integración de pagos, notificaciones o APIs críticas del negocio.",
+      "Despliegue en producción, configuración de dominio y documentación base.",
     ],
+    ctaLabel: "Consultar por un MVP",
     recommendedProjectType: "MVP",
   },
   {
     id: "custom",
     label: "Producto a medida",
     timeline: "8 a 14 semanas",
-    idealFor: "Empresas y startups con operación validada que requieren reemplazar planillas o construir su plataforma central.",
+    idealFor:
+      "Empresas y startups con operación validada que necesitan reemplazar hojas de cálculo o construir su plataforma central.",
     summary:
-      "Arquitectura pensada para durar: modelado de datos robusto, roles y permisos, integraciones con tus sistemas actuales y pruebas automatizadas sobre rutas críticas.",
+      "Arquitectura diseñada para durar: modelado de datos sólido, roles y permisos, integraciones con tus sistemas actuales y pruebas automatizadas sobre los flujos críticos.",
     deliverables: [
-      "Especificación de arquitectura, modelo de datos e hitos semanales",
-      "Desarrollo full-stack iterativo con demos funcionales cada viernes",
-      "Paneles internos, reportes exportables e integraciones con terceros",
-      "Documentación técnica completa y traspaso limpio a tu equipo",
+      "Diseño de arquitectura, modelo de datos y hoja de ruta por etapas.",
+      "Desarrollo full-stack iterativo con demos funcionales cada viernes.",
+      "Paneles internos, reportes exportables e integraciones con terceros.",
+      "Documentación técnica completa y traspaso ordenado a tu equipo.",
     ],
+    ctaLabel: "Consultar por plataforma a medida",
     recommendedProjectType: "Plataforma a medida",
   },
   {
     id: "retainer",
-    label: "Acompañamiento mensual",
+    label: "Evolución mensual",
     timeline: "Ciclos mensuales flexibles",
-    idealFor: "Productos en marcha que necesitan evolución continua, mejoras de rendimiento y criterio técnico senior sin contratar a tiempo completo.",
+    idealFor:
+      "Productos en marcha que necesitan evolución continua, mejor rendimiento y criterio técnico senior sin sumar una contratación a tiempo completo.",
     summary:
-      "Me integro directamente a tu flujo de trabajo para priorizar mejoras semanales, destrabar deuda técnica y lanzar nuevas funcionalidades con ritmo sostenido.",
+      "Me integro a tu flujo de trabajo para priorizar mejoras, reducir deuda técnica y lanzar nuevas funcionalidades con ritmo sostenido.",
     deliverables: [
-      "Capacidad semanal reservada y tablero compartido de prioridades",
-      "Desarrollo continuo de funcionalidades, correcciones y optimización",
-      "Revisiones de arquitectura, seguridad y costos de infraestructura",
-      "Comunicación directa por Slack o Linear y una llamada semanal de seguimiento",
+      "Dedicación semanal reservada y tablero compartido de prioridades.",
+      "Desarrollo continuo de funcionalidades, correcciones y optimización.",
+      "Revisiones de arquitectura, seguridad y costos de infraestructura.",
+      "Comunicación directa por Slack o Linear, más una sesión de seguimiento para alinear prioridades.",
     ],
+    ctaLabel: "Consultar disponibilidad mensual",
     recommendedProjectType: "Evolución de producto",
   },
 ];
 
 export const approachPillars: ApproachPillar[] = [
   {
-    title: "Alcance realista antes de escribir código",
+    title: "Criterio de negocio antes que código",
     description:
-      "Traducimos objetivos de negocio en decisiones técnicas concretas para evitar meses de desarrollo en funciones que tus usuarios todavía no necesitan.",
+      "Traduzco objetivos comerciales en decisiones técnicas concretas para evitar meses de desarrollo en funciones que todavía no hacen falta.",
   },
   {
-    title: "Entregas verificables cada semana",
+    title: "Progreso real en el navegador",
     description:
-      "Trabajas sobre un entorno de prueba vivo desde la primera semana. Ves avances reales en el navegador y validas cada decisión sobre la marcha.",
+      "Desde los primeros días hay un entorno de pruebas activo para validar flujos, detectar ajustes a tiempo y ver cómo evoluciona el producto sin sorpresas.",
   },
   {
-    title: "Arquitectura legible y sin sobreingeniería",
+    title: "Stack probado, cero sobreingeniería",
     description:
-      "Uso herramientas probadas como TypeScript, Next.js, React, Node.js y PostgreSQL para que tu plataforma sea rápida hoy y fácil de mantener mañana.",
+      "Trabajo con herramientas sólidas como TypeScript, Next.js, React, Node.js y PostgreSQL para que la plataforma sea rápida hoy y fácil de escalar mañana.",
   },
   {
-    title: "Propiedad total del repositorio",
+    title: "Propiedad total del proyecto",
     description:
-      "El código, la infraestructura y la documentación quedan bajo tus cuentas desde el primer día, sin dependencias ocultas ni licencias propietarias.",
+      "El repositorio, la infraestructura y la documentación quedan bajo tus cuentas desde el día uno. Sin ataduras ni licencias ocultas.",
   },
 ];
 

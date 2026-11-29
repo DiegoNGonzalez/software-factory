@@ -62,11 +62,11 @@ export function ServiceModalities() {
               02 {"//"} MODALIDADES DE SERVICIO
             </span>
             <h2 className="mt-3 font-display text-3xl font-bold text-foreground md:text-4xl">
-              Modalidades claras según la etapa de tu producto
+              Un formato para cada etapa de tu producto.
             </h2>
           </div>
           <p className="max-w-[44ch] font-sans text-sm leading-relaxed text-muted">
-            Trabajamos con alcance definido y plazos concretos. El presupuesto final se ajusta tras revisar tus objetivos en una llamada inicial.
+            Alcance definido, plazos concretos y presupuesto cerrado tras evaluar los objetivos en una llamada inicial.
           </p>
         </div>
 
@@ -145,7 +145,7 @@ export function ServiceModalities() {
                   onClick={handleSelectModalityCta}
                   className="btn-amber-primary px-5 py-2.5"
                 >
-                  <span>Consultar por {active.label.toLowerCase()}</span>
+                  <span>{active.ctaLabel}</span>
                   <ArrowRightIcon size={16} />
                 </a>
               </div>
@@ -153,7 +153,7 @@ export function ServiceModalities() {
 
             <div className="border-t border-border pt-6 md:col-span-6 md:border-t-0 md:border-l md:pl-8 md:pt-0">
               <span className="font-mono text-xs tracking-wider text-accent">
-                ENTREGABLES INCLUIDOS
+                QUÉ INCLUYE
               </span>
               <ul className="mt-4 space-y-3.5">
                 {active.deliverables.map((item) => (
