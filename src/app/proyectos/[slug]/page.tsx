@@ -231,13 +231,14 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                   key={item.src}
                   className="rounded-xl border border-border bg-surface p-2.5 md:p-3"
                 >
-                  <div className="relative aspect-16/9 w-full overflow-hidden rounded-lg bg-background">
+                  <div className="overflow-hidden rounded-lg bg-background">
                     <Image
                       src={item.src}
                       alt={item.alt}
-                      fill
+                      width={item.width ?? 1008}
+                      height={item.height ?? 567}
                       sizes="(max-width: 768px) 92vw, 720px"
-                      className="object-cover object-top"
+                      className="h-auto w-full rounded-lg bg-background"
                     />
                   </div>
                   <figcaption className="mt-3 px-1 font-mono text-xs text-muted">

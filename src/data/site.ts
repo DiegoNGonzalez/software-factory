@@ -47,6 +47,8 @@ export interface CaseStudyGalleryItem {
   src: string;
   alt: string;
   caption: string;
+  width?: number;
+  height?: number;
 }
 
 export interface CaseStudy {
@@ -229,9 +231,27 @@ export const caseStudies: CaseStudy[] = [
     gallery: [
       {
         src: "/images/don-osvaldo-menu.png",
+        width: 1008,
+        height: 567,
         alt: "Carta digital de Don Osvaldo Hamburguesas con selector de categorías y precios actualizables",
         caption:
           "Carta digital con filtros compartibles por URL, caché en dos capas y precios editables desde /admin.",
+      },
+      {
+        src: "/images/don-osvaldo-admin-products.png",
+        width: 1024,
+        height: 594,
+        alt: "Panel /admin de Don Osvaldo para gestionar productos y categorías con reordenamiento drag & drop",
+        caption:
+          "Panel /admin — gestión de productos y categorías con reordenamiento visual drag & drop (@dnd-kit).",
+      },
+      {
+        src: "/images/don-osvaldo-admin-prices.png",
+        width: 1024,
+        height: 481,
+        alt: "Panel /admin de Don Osvaldo para actualización instantánea de precios por categoría y producto",
+        caption:
+          "Panel /admin — editor dedicado para actualizar precios al instante por categoría e ítem.",
       },
     ],
     challenge: [
