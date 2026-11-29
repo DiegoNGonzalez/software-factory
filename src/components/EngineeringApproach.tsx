@@ -4,32 +4,43 @@ export function EngineeringApproach() {
   return (
     <section
       id="forma-de-trabajo"
-      className="bg-onyx-canvas py-[72px]"
+      className="border-b border-border py-20 md:py-24"
     >
-      <div className="mx-auto max-w-[1200px] px-6 md:px-10">
+      <div className="mx-auto max-w-6xl px-6 md:px-10">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <h2 className="mercury-h2 max-w-[24ch]">
-            Ingeniería directa, entregas verificables cada semana
-          </h2>
-          <p className="mercury-body text-ash-text max-w-[44ch]">
+          <div>
+            <span className="font-mono text-xs tracking-wider text-accent">
+              03 {"//"} FORMA DE TRABAJO
+            </span>
+            <h2 className="mt-3 font-display text-3xl font-bold text-foreground md:text-4xl">
+              Ingeniería directa, entregas verificables cada semana
+            </h2>
+          </div>
+          <p className="max-w-[44ch] font-sans text-sm leading-relaxed text-muted">
             Sin capas intermedias ni reuniones innecesarias. Trabajas directamente con la persona que diseña la arquitectura, escribe el código y despliega tu producto.
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
-          {approachPillars.map((pillar) => (
-            <div
-              key={pillar.title}
-              className="graphite-card p-6 md:p-8"
-            >
-              <h3 className="mercury-h3">
-                {pillar.title}
-              </h3>
-              <p className="mercury-body text-ash-text mt-3 max-w-[54ch]">
-                {pillar.description}
-              </p>
-            </div>
-          ))}
+        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
+          {approachPillars.map((pillar, index) => {
+            const num = String(index + 1).padStart(2, "0");
+            return (
+              <div
+                key={pillar.title}
+                className="rounded-xl border border-border bg-surface p-6 transition-colors hover:border-accent/50 md:p-8"
+              >
+                <span className="font-mono text-xs tracking-wider text-accent">
+                  {num} {"//"} PRINCIPIO
+                </span>
+                <h3 className="mt-3 font-display text-xl font-bold text-foreground md:text-2xl">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2 font-sans text-sm leading-relaxed text-muted">
+                  {pillar.description}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -39,13 +39,18 @@ export function ServiceModalities() {
   };
 
   return (
-    <section id="servicios" className="bg-onyx-canvas py-[72px]">
-      <div className="mx-auto max-w-[1200px] px-6 md:px-10">
+    <section id="servicios" className="border-b border-border py-20 md:py-24">
+      <div className="mx-auto max-w-6xl px-6 md:px-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h2 className="mercury-h2 max-w-[24ch]">
-            Modalidades claras según la etapa de tu producto
-          </h2>
-          <p className="mercury-body text-ash-text max-w-[44ch]">
+          <div>
+            <span className="font-mono text-xs tracking-wider text-accent">
+              02 {"//"} MODALIDADES DE SERVICIO
+            </span>
+            <h2 className="mt-3 font-display text-3xl font-bold text-foreground md:text-4xl">
+              Modalidades claras según la etapa de tu producto
+            </h2>
+          </div>
+          <p className="max-w-[44ch] font-sans text-sm leading-relaxed text-muted">
             Trabajamos con alcance definido y plazos concretos. El presupuesto final se ajusta tras revisar tus objetivos en una llamada inicial.
           </p>
         </div>
@@ -54,7 +59,7 @@ export function ServiceModalities() {
           <div
             role="tablist"
             aria-label="Modalidades de servicio"
-            className="inline-flex w-full flex-col gap-1 rounded-[24px] bg-obsidian-button p-1.5 sm:w-auto sm:flex-row sm:rounded-[40px]"
+            className="inline-flex w-full flex-col gap-1.5 rounded-xl border border-border bg-surface p-1.5 sm:w-auto sm:flex-row"
           >
             {serviceModalities.map((modality, index) => {
               const selected = index === activeIndex;
@@ -69,10 +74,10 @@ export function ServiceModalities() {
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setActiveIndex(index)}
                   onKeyDown={(event) => handleKeyDown(event, index)}
-                  className={`rounded-[20px] px-5 py-2.5 text-left mercury-body-sm transition-colors duration-200 ease-calm sm:rounded-[40px] sm:text-center ${
+                  className={`rounded-lg px-4 py-2 text-left text-sm transition-colors sm:text-center ${
                     selected
-                      ? "bg-ivory-text text-onyx-canvas font-medium"
-                      : "text-ash-text hover:text-ivory-text"
+                      ? "bg-accent font-semibold text-accent-foreground"
+                      : "font-medium text-muted hover:text-foreground"
                   }`}
                 >
                   {modality.label}
@@ -85,64 +90,64 @@ export function ServiceModalities() {
             id={`panel-${active.id}`}
             role="tabpanel"
             aria-labelledby={`tab-${active.id}`}
-            className="graphite-card mt-6 grid grid-cols-1 gap-10 p-6 md:grid-cols-12 md:p-8"
+            className="mt-6 grid grid-cols-1 gap-8 rounded-xl border border-border bg-surface p-6 md:grid-cols-12 md:p-8"
           >
             <div className="flex flex-col justify-between md:col-span-6">
               <div>
-                <h3 className="mercury-h3">
-                  {active.label}
-                </h3>
-                <p className="mercury-body text-ash-text mt-4 max-w-[48ch]">
+                <div className="flex items-center justify-between gap-4">
+                  <h3 className="font-display text-2xl font-bold text-foreground">
+                    {active.label}
+                  </h3>
+                  <span className="font-mono text-xs text-accent tabular-nums">
+                    {active.timeline}
+                  </span>
+                </div>
+
+                <p className="mt-3 font-sans text-sm leading-relaxed text-muted">
                   {active.summary}
                 </p>
 
-                <dl className="mt-8 border-t border-slate-border/25 mercury-body-sm">
-                  <div className="flex flex-col gap-1 border-b border-slate-border/25 py-3.5 sm:flex-row sm:items-baseline sm:justify-between">
-                    <dt className="text-ash-text">Plazo estimado</dt>
-                    <dd className="text-ivory-text tabular-nums">
-                      {active.timeline}
-                    </dd>
-                  </div>
-                  <div className="flex flex-col gap-1.5 border-b border-slate-border/25 py-3.5">
-                    <dt className="text-ash-text">Ideal para</dt>
-                    <dd className="text-ivory-text">
-                      {active.idealFor}
-                    </dd>
-                  </div>
-                </dl>
+                <div className="mt-6 border-t border-border pt-4">
+                  <span className="font-mono text-xs text-accent">
+                    IDEAL PARA
+                  </span>
+                  <p className="mt-1.5 font-sans text-sm text-foreground">
+                    {active.idealFor}
+                  </p>
+                </div>
               </div>
 
               <div className="mt-8">
                 <a
                   href="#contacto"
                   onClick={handleSelectModalityCta}
-                  className="btn-mercury-cobalt px-7 py-3.5"
+                  className="btn-amber-primary px-5 py-2.5"
                 >
-                  <span>Consultar por {active.label.toLowerCase()}</span>
+                  Consultar por {active.label.toLowerCase()}
                 </a>
               </div>
             </div>
 
-            <div className="border-t border-slate-border/25 pt-8 md:col-span-6 md:border-t-0 md:border-l md:pl-10 md:pt-0">
-              <p className="mercury-h3">
-                Qué incluye el ciclo de trabajo
-              </p>
-              <ul className="mt-5 space-y-4">
+            <div className="border-t border-border pt-6 md:col-span-6 md:border-t-0 md:border-l md:pl-8 md:pt-0">
+              <span className="font-mono text-xs tracking-wider text-accent">
+                ENTREGABLES INCLUIDOS
+              </span>
+              <ul className="mt-4 space-y-3.5">
                 {active.deliverables.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-3 mercury-body text-ash-text"
+                    className="flex items-start gap-3 font-sans text-sm leading-relaxed text-foreground"
                   >
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 16 16"
                       fill="none"
-                      className="mt-1 h-4 w-4 shrink-0 text-ivory-text"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-accent"
                     >
                       <path
                         d="M3.5 8.5L6.5 11.5L12.5 5"
                         stroke="currentColor"
-                        strokeWidth="1.5"
+                        strokeWidth="1.6"
                         strokeLinecap="round"
                         strokeLinejoin="round"
                       />

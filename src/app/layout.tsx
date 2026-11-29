@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { IBM_Plex_Mono, Inter } from "next/font/google";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
   display: "swap",
 });
 
-const inter = Inter({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500"],
+  variable: "--font-ibm-plex-mono",
   display: "swap",
 });
 
@@ -34,7 +36,7 @@ export const metadata: Metadata = {
     description: siteConfig.seoDescription,
     images: [
       {
-        url: "/images/hero-mercury.jpg",
+        url: "/images/case-fintech-dark.jpg",
         width: 1600,
         height: 900,
         alt: `${siteConfig.name}, desarrollo de productos digitales a medida`,
@@ -45,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.name} | Desarrollador full-stack`,
     description: siteConfig.seoDescription,
-    images: ["/images/hero-mercury.jpg"],
+    images: ["/images/case-fintech-dark.jpg"],
   },
 };
 
@@ -57,9 +59,16 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${plusJakarta.variable} ${inter.variable} h-full antialiased`}
+      className={`dark ${inter.variable} ${ibmPlexMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full bg-onyx-canvas text-ivory-text flex flex-col">
+      <head>
+        <link
+          href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-full bg-background text-foreground font-sans flex flex-col">
         {children}
       </body>
     </html>

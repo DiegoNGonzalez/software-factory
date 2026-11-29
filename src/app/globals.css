@@ -1,159 +1,131 @@
 @import "tailwindcss";
 
-@theme {
-  --color-onyx-canvas: #171721;
-  --color-graphite-card: #1e1e2a;
-  --color-obsidian-button: #272735;
-  --color-slate-border: #70707d;
-  --color-mist-border: #e2e3ed;
-  --color-ash-text: #c3c3cc;
-  --color-ivory-text: #ededf3;
-  --color-cobalt: #5266eb;
-  --color-cobalt-hover: #4457d9;
-  --color-pure-white: #ffffff;
-
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --background: #fafaf9;
+  --surface: #ffffff;
+  --foreground: #1c1917;
+  --muted: #57534e;
+  --accent: #d97706;
+  --accent-hover: #b45309;
+  --accent-foreground: #ffffff;
+  --border: #e7e5e4;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
+.dark {
+  --background: #111110;
+  --surface: #1c1b19;
+  --foreground: #f5f5f4;
+  --muted: #a8a29e;
+  --accent: #f59e0b;
+  --accent-hover: #fbbf24;
+  --accent-foreground: #111110;
+  --border: #292524;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+
+  --font-display: "Satoshi", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
-}
 
-body {
-  background-color: var(--color-onyx-canvas);
-  color: var(--color-ivory-text);
-  font-family: var(--font-sans);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.5;
-  overflow-x: hidden;
-}
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
 
-.font-display {
-  font-family: var(--font-display);
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-.mercury-display {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 5.2vw, 4.0625rem);
-  font-weight: 480;
-  line-height: 1.1;
-  letter-spacing: 0.008em;
-  color: var(--color-ivory-text);
-}
-
-.mercury-h2 {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3vw, 2.625rem);
-  font-weight: 480;
-  line-height: 1.15;
-  letter-spacing: 0.012em;
-  color: var(--color-ivory-text);
-}
-
-.mercury-h3 {
-  font-family: var(--font-display);
-  font-size: clamp(1.3125rem, 1.8vw, 1.5rem);
-  font-weight: 480;
-  line-height: 1.25;
-  letter-spacing: 0.015em;
-  color: var(--color-ivory-text);
-}
-
-.mercury-body {
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.5;
-}
-
-.mercury-body-sm {
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.4;
-  letter-spacing: 0.005em;
-}
-
-.mercury-caption {
-  font-size: 12px;
-  font-weight: 480;
-  line-height: 1.3;
-  letter-spacing: 0.01em;
+.warm-hero-glow {
+  background-image: radial-gradient(
+    ellipse 70% 45% at 50% 0%,
+    color-mix(in srgb, var(--accent) 14%, transparent),
+    transparent 70%
+  );
 }
 
 @layer components {
-  .graphite-card {
-    background-color: var(--color-graphite-card);
-    border-radius: 12px;
-    box-shadow: none;
-  }
-
-  .btn-mercury-cobalt {
+  .btn-amber-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    border-radius: 32px;
-    background-color: var(--color-cobalt);
-    color: var(--color-pure-white);
-    font-size: 16px;
-    font-weight: 480;
-    border: none;
-    box-shadow: none;
+    border-radius: 8px;
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
     transition-property: background-color, opacity;
-    transition-duration: 200ms;
-    transition-timing-function: var(--ease-calm);
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .btn-mercury-cobalt:hover:not(:disabled) {
-    background-color: var(--color-cobalt-hover);
+  .btn-amber-primary:hover:not(:disabled) {
+    background-color: var(--accent-hover);
   }
 
-  .btn-mercury-cobalt:disabled {
+  .btn-amber-primary:disabled {
     cursor: not-allowed;
     opacity: 0.55;
   }
 
-  .btn-mercury-ghost {
+  .btn-amber-secondary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    border-radius: 40px;
-    background-color: transparent;
-    color: var(--color-ivory-text);
-    font-size: 16px;
-    font-weight: 400;
-    border: 1px solid rgba(237, 237, 243, 0.72);
-    box-shadow: none;
-    transition-property: background-color, border-color, color;
-    transition-duration: 200ms;
-    transition-timing-function: var(--ease-calm);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    transition-property: border-color, color, background-color;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .btn-mercury-ghost:hover {
-    background-color: var(--color-obsidian-button);
-    border-color: var(--color-ivory-text);
+  .btn-amber-secondary:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
   }
-}
-
-.ease-calm {
-  transition-timing-function: var(--ease-calm);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-cobalt);
-  outline-offset: 3px;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
