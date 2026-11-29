@@ -13,11 +13,11 @@ export function FeaturedProjects() {
               01 {"//"} PROYECTOS SELECCIONADOS
             </span>
             <h2 className="mt-3 font-display text-3xl font-bold text-foreground md:text-4xl">
-              Soluciones construidas para operar en el mundo real.
+              Productos construidos para operar y crecer.
             </h2>
           </div>
           <p className="max-w-[44ch] font-sans text-sm leading-relaxed text-muted">
-            Sistemas diseñados para resolver problemas concretos de negocio, desde la primera versión hasta la operación diaria.
+            Cada proyecto resuelve un cuello de botella real de negocio, desde eliminar intermediarios hasta la autogestión diaria.
           </p>
         </div>
 
@@ -46,7 +46,7 @@ export function FeaturedProjects() {
                         alt={project.imageAlt}
                         fill
                         sizes="(max-width: 1024px) 92vw, 620px"
-                        className="object-cover grayscale-[0.25] transition-transform duration-300 group-hover:scale-[1.02]"
+                        className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
                       />
                     </div>
                   </Link>
@@ -61,17 +61,23 @@ export function FeaturedProjects() {
                     <span className="font-mono text-xs tracking-wider text-accent">
                       {indexLabel} {"//"} {project.sector.toUpperCase()}
                     </span>
-                    <span className="font-mono text-xs text-muted tabular-nums">
-                      {project.timeline}
-                    </span>
+                    {project.timeline ? (
+                      <span className="font-mono text-xs text-muted tabular-nums">
+                        {project.timeline}
+                      </span>
+                    ) : null}
                   </div>
 
                   <h3 className="mt-3 font-display text-2xl font-bold text-foreground">
                     {project.title}
                   </h3>
 
-                  <p className="mt-2 font-sans text-sm leading-relaxed text-muted">
-                    {project.outcomeHeadline}
+                  <p className="mt-1 font-mono text-xs text-muted">
+                    {project.client}
+                  </p>
+
+                  <p className="mt-3 font-sans text-sm leading-relaxed text-muted">
+                    {project.summary}
                   </p>
 
                   <div className="mt-5 border-t border-border pt-4">
@@ -88,13 +94,25 @@ export function FeaturedProjects() {
                       <span>Ver caso de estudio</span>
                       <ArrowRightIcon size={16} />
                     </Link>
-                    <Link
-                      href="/#contacto"
-                      className="inline-flex items-center gap-1.5 font-mono text-xs text-muted underline-offset-4 transition-colors hover:text-foreground hover:underline"
-                    >
-                      <span>Quiero algo similar</span>
-                      <ArrowUpRightIcon size={14} />
-                    </Link>
+                    {project.liveUrl ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 font-mono text-xs text-muted underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                      >
+                        <span>Ver sitio en vivo</span>
+                        <ArrowUpRightIcon size={14} />
+                      </a>
+                    ) : (
+                      <Link
+                        href="/#contacto"
+                        className="inline-flex items-center gap-1.5 font-mono text-xs text-muted underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                      >
+                        <span>Quiero algo similar</span>
+                        <ArrowUpRightIcon size={14} />
+                      </Link>
+                    )}
                   </div>
                 </div>
               </article>

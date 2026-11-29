@@ -36,10 +36,10 @@ export const metadata: Metadata = {
     description: siteConfig.seoDescription,
     images: [
       {
-        url: "/images/case-fintech-dark.jpg",
-        width: 1600,
-        height: 900,
-        alt: `${siteConfig.name}, desarrollo de productos digitales a medida`,
+        url: siteConfig.hero.stageImage,
+        width: 1008,
+        height: 567,
+        alt: siteConfig.hero.stageAlt,
       },
     ],
   },
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.name} | Desarrollador full-stack`,
     description: siteConfig.seoDescription,
-    images: ["/images/case-fintech-dark.jpg"],
+    images: [siteConfig.hero.stageImage],
   },
 };
 

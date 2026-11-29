@@ -7,6 +7,7 @@ import { Header } from "@/components/Header";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
+  ArrowUpRightIcon,
   CheckIcon,
 } from "@/components/icons/src";
 import { caseStudies, getCaseStudyBySlug, siteConfig } from "@/data/site";
@@ -40,8 +41,8 @@ export async function generateMetadata({
       images: [
         {
           url: project.image,
-          width: 1600,
-          height: 900,
+          width: 1008,
+          height: 567,
           alt: project.imageAlt,
         },
       ],
@@ -59,6 +60,23 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
   const currentIndex = caseStudies.findIndex((item) => item.slug === slug);
   const nextProject = caseStudies[(currentIndex + 1) % caseStudies.length];
+
+  const metaItems = [
+    { label: "CLIENTE", value: project.client, mono: false, tabular: false },
+    { label: "SECTOR", value: project.sector, mono: false, tabular: false },
+    ...(project.timeline
+      ? [
+          {
+            label: "PLAZO",
+            value: project.timeline,
+            mono: false,
+            tabular: true,
+          },
+        ]
+      : []),
+    { label: "ROL", value: project.role, mono: false, tabular: false },
+    { label: "TECNOLOGÍAS", value: project.stack, mono: true, tabular: false },
+  ];
 
   return (
     <>
@@ -80,9 +98,44 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             <h1 className="mt-3 font-display text-[clamp(2.25rem,5vw,3.75rem)] font-black leading-[1.02] text-foreground">
               {project.title}
             </h1>
-            <p className="mt-5 max-w-[58ch] font-sans text-base leading-relaxed text-muted md:text-lg">
-              {project.summary}
+            <p className="mt-4 font-display text-xl font-bold leading-snug text-foreground/90 md:text-2xl">
+              {project.headline}
             </p>
+            <p className="mt-3 max-w-[62ch] font-sans text-base leading-relaxed text-muted">
+              {project.intro}
+            </p>
+
+            {project.liveUrl || project.adminUrl ? (
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                {project.liveUrl ? (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn-amber-primary px-4 py-2"
+                  >
+                    <span>Ver sitio en vivo</span>
+                    <ArrowUpRightIcon size={15} />
+                  </a>
+                ) : null}
+                {project.adminUrl ? (
+                  <a
+                    href={project.adminUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn-amber-secondary px-4 py-2"
+                  >
+                    <span>Probar panel /admin</span>
+                    <ArrowUpRightIcon size={15} className="text-accent" />
+                  </a>
+                ) : null}
+                {project.adminNote ? (
+                  <span className="inline-flex items-center rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-xs text-muted">
+                    {project.adminNote}
+                  </span>
+                ) : null}
+              </div>
+            ) : null}
           </div>
 
           <div className="mt-10 rounded-xl border border-border bg-surface p-2.5 md:p-3">
@@ -93,36 +146,30 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                 fill
                 priority
                 sizes="(max-width: 768px) 92vw, 1120px"
-                className="object-cover grayscale-[0.25]"
+                className="object-cover object-top"
               />
             </div>
           </div>
 
-          <dl className="mt-6 grid grid-cols-1 rounded-xl border border-border bg-surface sm:grid-cols-2 lg:grid-cols-4">
-            <div className="p-5 border-b border-border lg:border-b-0">
-              <dt className="font-mono text-xs text-accent">SECTOR</dt>
-              <dd className="mt-1.5 font-sans text-sm font-medium text-foreground">
-                {project.sector}
-              </dd>
-            </div>
-            <div className="p-5 border-b border-border lg:border-b-0 lg:border-l">
-              <dt className="font-mono text-xs text-accent">PLAZO</dt>
-              <dd className="mt-1.5 font-sans text-sm font-medium text-foreground tabular-nums">
-                {project.timeline}
-              </dd>
-            </div>
-            <div className="p-5 border-b border-border sm:border-b-0 lg:border-l">
-              <dt className="font-mono text-xs text-accent">ROL</dt>
-              <dd className="mt-1.5 font-sans text-sm font-medium text-foreground">
-                {project.role}
-              </dd>
-            </div>
-            <div className="p-5 sm:border-l border-border">
-              <dt className="font-mono text-xs text-accent">TECNOLOGÍAS</dt>
-              <dd className="mt-1.5 font-mono text-xs text-foreground">
-                {project.stack}
-              </dd>
-            </div>
+          <dl
+            className={`mt-6 grid grid-cols-1 divide-y divide-border rounded-xl border border-border bg-surface sm:grid-cols-2 lg:divide-y-0 lg:divide-x ${
+              metaItems.length >= 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"
+            }`}
+          >
+            {metaItems.map((item) => (
+              <div key={item.label} className="p-5">
+                <dt className="font-mono text-xs text-accent">{item.label}</dt>
+                <dd
+                  className={`mt-1.5 ${
+                    item.mono
+                      ? "font-mono text-xs text-foreground"
+                      : "font-sans text-sm font-medium text-foreground"
+                  } ${item.tabular ? "tabular-nums" : ""}`}
+                >
+                  {item.value}
+                </dd>
+              </div>
+            ))}
           </dl>
 
           <div className="mt-14 grid grid-cols-1 gap-10 border-b border-border pb-12 md:grid-cols-12">
@@ -150,17 +197,79 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                 02 {"//"} SOLUCIÓN
               </span>
               <h2 className="mt-2 font-display text-2xl font-bold text-foreground md:text-3xl">
-                Decisiones de arquitectura
+                Qué se construyó
+              </h2>
+            </div>
+            <div className="space-y-6 md:col-span-8 max-w-[62ch]">
+              {project.solution.map((group) => (
+                <div
+                  key={group.title}
+                  className="rounded-xl border border-border bg-surface p-5 md:p-6"
+                >
+                  <h3 className="font-display text-lg font-bold text-foreground">
+                    {group.title}
+                  </h3>
+                  <ul className="mt-3.5 space-y-2.5">
+                    {group.points.map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-start gap-3 font-sans text-sm leading-relaxed text-muted md:text-base"
+                      >
+                        <CheckIcon
+                          size={16}
+                          className="mt-1 shrink-0 text-accent"
+                        />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+
+              {project.gallery?.map((item) => (
+                <figure
+                  key={item.src}
+                  className="rounded-xl border border-border bg-surface p-2.5 md:p-3"
+                >
+                  <div className="relative aspect-16/9 w-full overflow-hidden rounded-lg bg-background">
+                    <Image
+                      src={item.src}
+                      alt={item.alt}
+                      fill
+                      sizes="(max-width: 768px) 92vw, 720px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <figcaption className="mt-3 px-1 font-mono text-xs text-muted">
+                    {item.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-10 border-b border-border pb-12 md:grid-cols-12">
+            <div className="md:col-span-4">
+              <span className="font-mono text-xs text-accent">
+                03 {"//"} ARQUITECTURA
+              </span>
+              <h2 className="mt-2 font-display text-2xl font-bold text-foreground md:text-3xl">
+                Decisiones técnicas
               </h2>
             </div>
             <ul className="space-y-4 md:col-span-8 max-w-[62ch]">
-              {project.architectureDecisions.map((decision) => (
+              {project.technicalDecisions.map((decision) => (
                 <li
-                  key={decision}
+                  key={decision.title}
                   className="flex items-start gap-3 font-sans text-base leading-relaxed text-muted"
                 >
                   <CheckIcon size={16} className="mt-1 shrink-0 text-accent" />
-                  <span>{decision}</span>
+                  <div>
+                    <span className="font-semibold text-foreground">
+                      {decision.title}:{" "}
+                    </span>
+                    <span>{decision.description}</span>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -169,10 +278,10 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           <div className="mt-12 grid grid-cols-1 gap-10 border-b border-border pb-12 md:grid-cols-12">
             <div className="md:col-span-4">
               <span className="font-mono text-xs text-accent">
-                03 {"//"} IMPACTO
+                04 {"//"} IMPACTO
               </span>
               <h2 className="mt-2 font-display text-2xl font-bold text-foreground md:text-3xl">
-                Impacto y resultados
+                Resultado
               </h2>
             </div>
             <div className="md:col-span-8 max-w-[62ch]">
