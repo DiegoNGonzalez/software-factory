@@ -51,6 +51,12 @@ export interface CaseStudyGalleryItem {
   height?: number;
 }
 
+export interface CaseStudyTestimonial {
+  quote: string;
+  author: string;
+  role: string;
+}
+
 export interface CaseStudy {
   slug: string;
   title: string;
@@ -73,6 +79,7 @@ export interface CaseStudy {
   solution: CaseStudySolutionGroup[];
   technicalDecisions: CaseStudyDecision[];
   results: string[];
+  testimonial?: CaseStudyTestimonial;
 }
 
 export interface ServiceModality {
@@ -90,6 +97,48 @@ export interface ApproachPillar {
   title: string;
   description: string;
 }
+
+export interface AboutHighlight {
+  label: string;
+  value: string;
+}
+
+export interface AboutConfig {
+  headline: string;
+  image: string;
+  imageAlt: string;
+  locationTag: string;
+  paragraphs: string[];
+  highlights: AboutHighlight[];
+  ctaLabel: string;
+}
+
+export const aboutConfig: AboutConfig = {
+  headline:
+    "Desarrollo full-stack y criterio práctico para simplificar la operación diaria.",
+  image: "/images/diego-portrait-warm.jpg",
+  imageAlt: "Retrato de Diego González, Técnico Universitario en Programación",
+  locationTag: "Buenos Aires, AR",
+  paragraphs: [
+    "Me involucro desde el inicio para entender cómo funciona realmente cada operación, detectar cuellos de botella y convertir esas necesidades en soluciones concretas. Priorizo la comunicación directa y sin vueltas, para que cada decisión técnica responda a un objetivo claro.",
+    "Trabajo en todo el ciclo de un producto digital —desde la interfaz hasta la base de datos y las integraciones—, con una base especialmente sólida en arquitectura y lógica de negocio para que cada herramienta sea rápida, confiable y fácil de usar en el día a día.",
+  ],
+  highlights: [
+    {
+      label: "FORMACIÓN",
+      value: "Técnico Universitario en Programación",
+    },
+    {
+      label: "TRAYECTORIA",
+      value: "Independiente desde 2024",
+    },
+    {
+      label: "ENFOQUE",
+      value: "Desarrollo full-stack de punta a punta",
+    },
+  ],
+  ctaLabel: "Conversar sobre tu proyecto",
+};
 
 export interface InquiryConfig {
   projectTypes: string[];
@@ -111,7 +160,7 @@ export const siteConfig: SiteConfig = {
     headline: "Software a medida, de la arquitectura a producción.",
     supportingCopy:
       "Diseño y construyo productos digitales full-stack para negocios, startups y empresas que buscan velocidad de salida y código mantenible.",
-    ctaLabel: "Iniciar un proyecto",
+    ctaLabel: "Iniciar proyecto",
     ctaHref: "#contacto",
     stageImage: "/images/dual-barber-admin.png",
     stageAlt:
@@ -121,6 +170,7 @@ export const siteConfig: SiteConfig = {
     { label: "Proyectos", href: "/#proyectos" },
     { label: "Servicios", href: "/#servicios" },
     { label: "Forma de trabajo", href: "/#forma-de-trabajo" },
+    { label: "Sobre mí", href: "/#sobre-mi" },
     { label: "Contacto", href: "/#contacto" },
   ],
   footerTagline:
@@ -142,7 +192,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Reemplazó plataformas de terceros (AgendaPro) por un sistema propio sin abonos mensuales ni competencia visible, integrando turnos en 4 pasos, tarjeta de fidelización por WhatsApp y panel de caja y gestión.",
     outcomeHeadline:
-      "Un ecosistema propio, rápido y 100% controlado por el negocio, que elimina pagos mensuales a terceros, reduce ausentismos mediante recordatorios automáticos y convierte la fidelización en un proceso transparente y medible.",
+      "Control total de la agenda y cero costos mensuales en plataformas de terceros.",
     liveUrl: "https://diegongonzalez.github.io/Dual-barber/",
     adminUrl: "https://diegongonzalez.github.io/Dual-barber/admin.html",
     adminNote: "PIN panel admin: 2026",
@@ -208,6 +258,13 @@ export const caseStudies: CaseStudy[] = [
       "Reducción de ausentismos y carga manual mediante confirmaciones instantáneas y recordatorios automáticos 2 horas antes.",
       "Fidelización 100% digital y medible vinculada al número de WhatsApp, integrada con el cobro diario en caja.",
     ],
+    // TODO: reemplazar con cita real del cliente
+    testimonial: {
+      quote:
+        "Dejamos de pagar abonos mensuales y hoy los clientes reservan en segundos desde nuestra propia web. El panel diario nos ordenó la agenda y la caja por completo.",
+      author: "Equipo Dual Barber",
+      role: "Villa Urquiza, CABA",
+    },
   },
   {
     slug: "don-osvaldo",
@@ -223,7 +280,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Plataforma web y panel de administración a medida para una rotisería de Saavedra. Permite actualizar precios al instante, ordenar productos con drag & drop y operar un menú ultrarrápido con estado en vivo, sin depender de apps de delivery.",
     outcomeHeadline:
-      "Una plataforma en producción rápida, estable y 100% autogestionable que le dio independencia operativa al local, mejoró la experiencia de consulta desde celular y centralizó los pedidos directos sin intermediarios.",
+      "Autonomía operativa total y pedidos directos sin comisiones de apps.",
     liveUrl: "https://donosvaldohamburguesas.web.app/",
     image: "/images/don-osvaldo-home.png",
     imageAlt:
@@ -297,6 +354,13 @@ export const caseStudies: CaseStudy[] = [
       "Carga instantánea desde datos móviles gracias a la caché en dos capas y el code splitting del panel administrativo.",
       "Pedidos canalizados directamente por WhatsApp sin comisiones de aplicaciones de delivery.",
     ],
+    // TODO: reemplazar con cita real del cliente
+    testimonial: {
+      quote:
+        "Ahora actualizamos precios y ordenamos la carta en minutos desde el panel, sin depender de terceros ni pagar comisiones por cada pedido.",
+      author: "Equipo Don Osvaldo",
+      role: "Saavedra, CABA",
+    },
   },
 ];
 
@@ -308,7 +372,7 @@ export const serviceModalities: ServiceModality[] = [
     idealFor:
       "Fundadores y negocios que necesitan lanzar rápido un producto funcional con usuarios reales.",
     summary:
-      "Definimos el alcance mínimo con impacto real, construimos el núcleo funcional completo y lo dejamos desplegado listo para operar o validar tracción.",
+      "Definimos el alcance mínimo con impacto real, construyo el núcleo funcional completo y lo dejo desplegado listo para operar o validar tracción.",
     deliverables: [
       "Sesión inicial de definición técnica y recorte inteligente de alcance.",
       "Aplicación web responsive con autenticación, base de datos y flujos clave.",
@@ -325,7 +389,7 @@ export const serviceModalities: ServiceModality[] = [
     idealFor:
       "Negocios y empresas que necesitan digitalizar operaciones, reducir costos de licencias o escalar un proceso propio.",
     summary:
-      "Diseñamos y desarrollamos plataformas completas con panel de administración, lógica de negocio propia e integraciones a medida para reemplazar planillas o software genérico.",
+      "Diseño y desarrollo plataformas completas con panel de administración, lógica de negocio propia e integraciones a medida para reemplazar planillas o software genérico.",
     deliverables: [
       "Arquitectura full-stack pensada para escalar y mantenerse sin fricción.",
       "Interfaz pública y panel interno de gestión con roles y permisos.",
@@ -358,7 +422,7 @@ export const approachPillars: ApproachPillar[] = [
   {
     title: "Alcance realista antes de escribir código",
     description:
-      "Traducimos objetivos de negocio en decisiones técnicas concretas para evitar meses de desarrollo en funciones que tus usuarios todavía no necesitan.",
+      "Traduzco objetivos de negocio en decisiones técnicas concretas para evitar meses de desarrollo en funciones que tus usuarios todavía no necesitan.",
   },
   {
     title: "Progreso real en el navegador",
@@ -385,9 +449,9 @@ export const inquiryConfig: InquiryConfig = {
     "Auditoría o consultoría",
   ],
   timelines: [
-    "Menos de 1 mes",
-    "1 a 3 meses",
-    "Más de 3 meses",
+    "< 1 mes",
+    "1–3 meses",
+    "+3 meses",
     "Por definir",
   ],
 };

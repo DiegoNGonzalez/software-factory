@@ -4,6 +4,8 @@ import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons/src";
 import { caseStudies } from "@/data/site";
 
 export function FeaturedProjects() {
+  const featuredTestimonials = caseStudies.filter((p) => p.testimonial);
+
   return (
     <section id="proyectos" className="border-b border-border py-20 md:py-24">
       <div className="mx-auto max-w-6xl px-6 md:px-10">
@@ -119,6 +121,37 @@ export function FeaturedProjects() {
             );
           })}
         </div>
+
+        {featuredTestimonials.length > 0 ? (
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+            {featuredTestimonials.map((project) => (
+              <figure
+                key={project.slug}
+                className="flex flex-col justify-between rounded-xl border border-border border-l-2 border-l-accent bg-surface p-6"
+              >
+                <blockquote className="font-sans text-sm leading-relaxed text-foreground">
+                  “{project.testimonial?.quote}”
+                </blockquote>
+                <figcaption className="mt-4 flex items-center justify-between gap-4 border-t border-border pt-3.5">
+                  <div>
+                    <p className="font-display text-sm font-bold text-foreground">
+                      {project.testimonial?.author}
+                    </p>
+                    <p className="font-mono text-xs text-muted">
+                      {project.testimonial?.role}
+                    </p>
+                  </div>
+                  <Link
+                    href={`/proyectos/${project.slug}`}
+                    className="font-mono text-xs text-accent underline-offset-4 hover:underline"
+                  >
+                    {project.title}
+                  </Link>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : null}
       </div>
     </section>
   );

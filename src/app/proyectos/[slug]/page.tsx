@@ -300,6 +300,19 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                   </li>
                 ))}
               </ul>
+              {project.testimonial ? (
+                <figure className="mt-6 rounded-xl border border-border border-l-2 border-l-accent bg-surface p-5">
+                  <blockquote className="font-sans text-sm leading-relaxed text-foreground md:text-base">
+                    “{project.testimonial.quote}”
+                  </blockquote>
+                  <figcaption className="mt-3 font-mono text-xs text-muted">
+                    <span className="font-semibold text-foreground">
+                      {project.testimonial.author}
+                    </span>{" "}
+                    · {project.testimonial.role}
+                  </figcaption>
+                </figure>
+              ) : null}
             </div>
           </div>
 

@@ -10,7 +10,7 @@ export function ContactSection() {
           <div className="lg:col-span-5 flex flex-col justify-between gap-8">
             <div>
               <span className="font-mono text-xs tracking-wider text-accent">
-                04 {"//"} CONTACTO
+                05 {"//"} CONTACTO
               </span>
               <h2 className="mt-3 font-display text-3xl font-bold text-foreground md:text-4xl">
                 Hablemos de tu próximo proyecto.

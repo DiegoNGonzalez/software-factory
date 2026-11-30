@@ -64,7 +64,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         error:
-          "Recibimos demasiadas consultas seguidas desde tu conexión. Espera unos minutos o escribe directo por correo.",
+          "Se recibieron demasiadas consultas seguidas desde tu conexión. Espera unos minutos o escribe directo por correo.",
       },
       { status: 429 }
     );
@@ -215,7 +215,7 @@ export async function POST(request: Request) {
         {
           ok: false,
           error:
-            "No pudimos entregar tu consulta por correo en este momento. Escribe directo a " +
+            "No se pudo entregar tu consulta por correo en este momento. Escribe directo a " +
             siteConfig.email,
         },
         { status: 502 }
