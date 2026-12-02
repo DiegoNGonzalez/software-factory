@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Inter } from "next/font/google";
-import { siteConfig } from "@/data/site";
+import { getSiteUrl, siteConfig } from "@/data/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -17,8 +17,7 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || `https://${siteConfig.handle}.com`;
+const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -36,10 +35,10 @@ export const metadata: Metadata = {
     description: siteConfig.seoDescription,
     images: [
       {
-        url: siteConfig.hero.stageImage,
+        url: siteConfig.ogImage,
         width: 1008,
         height: 567,
-        alt: siteConfig.hero.stageAlt,
+        alt: siteConfig.ogImageAlt,
       },
     ],
   },
@@ -47,7 +46,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.name} | Desarrollador full-stack`,
     description: siteConfig.seoDescription,
-    images: [siteConfig.hero.stageImage],
+    images: [siteConfig.ogImage],
   },
 };
 
@@ -63,6 +62,11 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("theme");var d=t==="dark"||(t!=="light"&&(!window.matchMedia||!window.matchMedia("(prefers-color-scheme: light)").matches));document.documentElement.classList.toggle("dark",d);}catch(e){}})();`,
+          }}
+        />
         <link
           href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"
           rel="stylesheet"

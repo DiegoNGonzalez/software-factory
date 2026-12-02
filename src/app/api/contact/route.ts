@@ -13,6 +13,8 @@ interface ContactPayload {
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
+const RATE_LIMIT_MAX_KEYS = 1000;
+// En entornos serverless este límite aplica por instancia en memoria.
 const rateLimitStore = new Map<string, { count: number; resetAt: number }>();
 
 function getClientIp(request: Request): string {
@@ -29,9 +31,21 @@ function getClientIp(request: Request): string {
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
+  for (const [key, entry] of rateLimitStore.entries()) {
+    if (now > entry.resetAt) {
+      rateLimitStore.delete(key);
+    }
+  }
+
   const entry = rateLimitStore.get(ip);
 
-  if (!entry || now > entry.resetAt) {
+  if (!entry) {
+    if (rateLimitStore.size >= RATE_LIMIT_MAX_KEYS) {
+      const oldestKey = rateLimitStore.keys().next().value;
+      if (oldestKey) {
+        rateLimitStore.delete(oldestKey);
+      }
+    }
     rateLimitStore.set(ip, {
       count: 1,
       resetAt: now + RATE_LIMIT_WINDOW_MS,
@@ -45,6 +59,23 @@ function isRateLimited(ip: string): boolean {
 
   entry.count += 1;
   return false;
+}
+
+function isValidOptionalWebsite(value: string): boolean {
+  if (!value) return true;
+  const candidate =
+    value.startsWith("http://") || value.startsWith("https://")
+      ? value
+      : `https://${value}`;
+  try {
+    const parsed = new URL(candidate);
+    return (
+      (parsed.protocol === "http:" || parsed.protocol === "https:") &&
+      parsed.hostname.includes(".")
+    );
+  } catch {
+    return false;
+  }
 }
 
 function escapeHtml(value: string): string {
@@ -140,6 +171,17 @@ export async function POST(request: Request) {
       {
         ok: false,
         error: "El sitio web no puede superar los 200 caracteres.",
+      },
+      { status: 400 }
+    );
+  }
+
+  if (!isValidOptionalWebsite(website)) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error:
+          "Ingresa una dirección de sitio web válida (por ejemplo, https://tuempresa.com).",
       },
       { status: 400 }
     );

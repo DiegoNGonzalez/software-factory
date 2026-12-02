@@ -13,7 +13,6 @@ import { siteConfig } from "@/data/site";
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isDark, setIsDark] = useState(true);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -30,10 +29,12 @@ export function Header() {
     const root = document.documentElement;
     const nextDark = !root.classList.contains("dark");
     root.classList.toggle("dark", nextDark);
-    setIsDark(nextDark);
+    try {
+      localStorage.setItem("theme", nextDark ? "dark" : "light");
+    } catch {
+      // ignore storage failures in restricted contexts
+    }
   }
-
-  const themeLabel = isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro";
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
@@ -49,7 +50,7 @@ export function Header() {
 
         <nav
           aria-label="Navegación principal"
-          className="hidden items-center gap-6 md:flex"
+          className="hidden items-center gap-6 lg:flex"
         >
           {siteConfig.nav.map((item) => (
             <Link
@@ -66,16 +67,17 @@ export function Header() {
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={themeLabel}
-            title={themeLabel}
+            aria-label="Cambiar tema claro u oscuro"
+            title="Cambiar tema claro u oscuro"
             className="btn-amber-secondary h-9 w-9 p-0"
           >
-            {isDark ? <SunIcon size={18} /> : <MoonIcon size={18} />}
+            <SunIcon size={18} className="hidden dark:block" />
+            <MoonIcon size={18} className="block dark:hidden" />
           </button>
 
           <Link
             href="/#contacto"
-            className="hidden md:inline-flex btn-amber-primary px-4 py-2"
+            className="hidden lg:inline-flex btn-amber-primary whitespace-nowrap px-4 py-2"
           >
             <span>Iniciar proyecto</span>
             <ArrowRightIcon size={16} />
@@ -83,7 +85,7 @@ export function Header() {
 
           <button
             type="button"
-            className="btn-amber-secondary h-9 w-9 p-0 md:hidden"
+            className="btn-amber-secondary h-9 w-9 p-0 lg:hidden"
             aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
@@ -98,7 +100,7 @@ export function Header() {
         <nav
           id="mobile-navigation"
           aria-label="Navegación móvil"
-          className="border-t border-border bg-surface px-6 py-5 md:hidden"
+          className="border-t border-border bg-surface px-6 py-5 lg:hidden"
         >
           <ul className="flex flex-col gap-2">
             {siteConfig.nav.map((item) => (

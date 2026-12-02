@@ -1,9 +1,8 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/data/site";
+import { getSiteUrl } from "@/data/site";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || `https://${siteConfig.handle}.com`;
+  const baseUrl = getSiteUrl();
 
   return {
     rules: {

@@ -1,9 +1,8 @@
 import type { MetadataRoute } from "next";
-import { caseStudies, siteConfig } from "@/data/site";
+import { caseStudies, getSiteUrl } from "@/data/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || `https://${siteConfig.handle}.com`;
+  const baseUrl = getSiteUrl();
 
   const projectRoutes = caseStudies.map((project) => ({
     url: `${baseUrl}/proyectos/${project.slug}`,

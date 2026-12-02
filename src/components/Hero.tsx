@@ -34,7 +34,7 @@ export function Hero() {
               href="#proyectos"
               className="btn-amber-secondary px-6 py-3"
             >
-              <span>Ver casos</span>
+              <span>Ver proyectos</span>
               <ArrowRightIcon size={15} className="text-accent" />
             </Link>
           </div>

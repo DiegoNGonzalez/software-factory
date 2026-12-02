@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import {
@@ -50,7 +51,27 @@ export async function generateMetadata({
   };
 }
 
-export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
+export default function CaseStudyPage({ params }: CaseStudyPageProps) {
+  return (
+    <>
+      <Header />
+      <main className="flex-1 bg-background py-14 md:py-20">
+        <Suspense
+          fallback={
+            <div className="mx-auto max-w-6xl px-6 py-12 font-mono text-xs text-muted md:px-10">
+              Cargando caso de estudio...
+            </div>
+          }
+        >
+          <CaseStudyContent params={params} />
+        </Suspense>
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+async function CaseStudyContent({ params }: CaseStudyPageProps) {
   const { slug } = await params;
   const project = getCaseStudyBySlug(slug);
 
@@ -79,10 +100,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   ];
 
   return (
-    <>
-      <Header />
-      <main className="flex-1 bg-background py-14 md:py-20">
-        <article className="mx-auto max-w-6xl px-6 md:px-10">
+    <article className="mx-auto max-w-6xl px-6 md:px-10">
           <Link
             href="/#proyectos"
             className="btn-amber-secondary px-3.5 py-2 font-mono text-xs"
@@ -351,8 +369,5 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             </div>
           ) : null}
         </article>
-      </main>
-      <Footer />
-    </>
   );
 }

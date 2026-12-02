@@ -21,13 +21,13 @@ export interface SiteConfig {
   linkedinUrl: string;
   location: string;
   seoDescription: string;
+  ogImage: string;
+  ogImageAlt: string;
   hero: {
     headline: string;
     supportingCopy: string;
     ctaLabel: string;
     ctaHref: string;
-    stageImage: string;
-    stageAlt: string;
   };
   nav: NavItem[];
   footerTagline: string;
@@ -145,6 +145,9 @@ export interface InquiryConfig {
   timelines: string[];
 }
 
+const coreSiteDescription =
+  "Diseño y construyo productos digitales full-stack para negocios, startups y empresas que buscan velocidad de salida y código mantenible.";
+
 export const siteConfig: SiteConfig = {
   name: "Diego González",
   handle: "diegonzalezdev",
@@ -154,17 +157,15 @@ export const siteConfig: SiteConfig = {
   githubUrl: "https://github.com/diegongonzalez",
   linkedinUrl: "https://linkedin.com/in/diegongonzalez",
   location: "Trabajo remoto para equipos en Latinoamérica y España.",
-  seoDescription:
-    "Diseño y construyo productos digitales full-stack para negocios, startups y empresas que buscan velocidad de salida y código mantenible.",
+  seoDescription: coreSiteDescription,
+  ogImage: "/images/dual-barber-admin.png",
+  ogImageAlt:
+    "Panel de autogestión de Dual Barber con agenda diaria, control de caja y fidelización en vivo",
   hero: {
     headline: "Software a medida, de la arquitectura a producción.",
-    supportingCopy:
-      "Diseño y construyo productos digitales full-stack para negocios, startups y empresas que buscan velocidad de salida y código mantenible.",
+    supportingCopy: coreSiteDescription,
     ctaLabel: "Iniciar proyecto",
     ctaHref: "#contacto",
-    stageImage: "/images/dual-barber-admin.png",
-    stageAlt:
-      "Panel de autogestión de Dual Barber con agenda diaria, control de caja y fidelización en vivo",
   },
   nav: [
     { label: "Proyectos", href: "/#proyectos" },
@@ -258,13 +259,12 @@ export const caseStudies: CaseStudy[] = [
       "Reducción de ausentismos y carga manual mediante confirmaciones instantáneas y recordatorios automáticos 2 horas antes.",
       "Fidelización 100% digital y medible vinculada al número de WhatsApp, integrada con el cobro diario en caja.",
     ],
-    // TODO: reemplazar con cita real del cliente
-    testimonial: {
-      quote:
-        "Dejamos de pagar abonos mensuales y hoy los clientes reservan en segundos desde nuestra propia web. El panel diario nos ordenó la agenda y la caja por completo.",
-      author: "Equipo Dual Barber",
-      role: "Villa Urquiza, CABA",
-    },
+    // TODO: descomentar y completar cuando tengas la cita real del cliente
+    // testimonial: {
+    //   quote: "",
+    //   author: "",
+    //   role: "Villa Urquiza, CABA",
+    // },
   },
   {
     slug: "don-osvaldo",
@@ -354,13 +354,12 @@ export const caseStudies: CaseStudy[] = [
       "Carga instantánea desde datos móviles gracias a la caché en dos capas y el code splitting del panel administrativo.",
       "Pedidos canalizados directamente por WhatsApp sin comisiones de aplicaciones de delivery.",
     ],
-    // TODO: reemplazar con cita real del cliente
-    testimonial: {
-      quote:
-        "Ahora actualizamos precios y ordenamos la carta en minutos desde el panel, sin depender de terceros ni pagar comisiones por cada pedido.",
-      author: "Equipo Don Osvaldo",
-      role: "Saavedra, CABA",
-    },
+    // TODO: descomentar y completar cuando tengas la cita real del cliente
+    // testimonial: {
+    //   quote: "",
+    //   author: "",
+    //   role: "Saavedra, CABA",
+    // },
   },
 ];
 
@@ -455,6 +454,13 @@ export const inquiryConfig: InquiryConfig = {
     "Por definir",
   ],
 };
+
+export function getSiteUrl(): string {
+  return (
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+    `https://${siteConfig.handle}.com`
+  );
+}
 
 export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {
   return caseStudies.find((item) => item.slug === slug);
